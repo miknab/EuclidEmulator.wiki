@@ -8,7 +8,7 @@ If you use EuclidEmulator in any way for a publication, please cite this paper.
 
 # Abstract
 EuclidEmulator is a tool for rapid and accurate estimation of the
-non-linear correction ("boost factor" or short "boost) to the dark
+non-linear correction ("boost factor" or short "boost") to the dark
 matter power spectrum. It is based on a spectral decomposition technique
 (called "sparse polynomial chaos expansion", SPCE) and estimates the 
 boost at an accuracy level of a fraction of a percent in the entire allowed

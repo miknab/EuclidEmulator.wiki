@@ -7,3 +7,4 @@ Here we list and document the history of this software.
 **Version 1.0**
 * Core emulator functionality (C code)
 * Command line interface
+* Compilation with a make file

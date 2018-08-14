@@ -1,4 +1,4 @@
-Here we list and document the history of this software.
+Here we list the history of this software project and report on the main changes of each version:
 
 **Version 1.1**
 * Python wrapper with many useful functions (reducing the risk of falling into pitfalls)

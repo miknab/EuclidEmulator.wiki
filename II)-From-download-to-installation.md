@@ -100,6 +100,10 @@ To install it, type
 ```bash
    make install
 ```
+or on a machine on which you have root access
+```bash
+   sudo make install
+```
 In case you have not configured the install prefix correctly in the configuration step, this step will not work and throw an error message like
 
 ```bash

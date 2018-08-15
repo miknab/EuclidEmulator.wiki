@@ -67,3 +67,49 @@ Alternatively, you can download the `master` branch of the repository from your 
 In both cases, extract the downloaded archive and enter it to continue.
 
 ## Building and Installing the Code
+### Installing the python2 package _e2py_
+Once you have downloaded the code (and, if necessary, extracted the archive), enter the directory called `wrapper`. 
+
+**Step 1: create an out-of-build tree**<br/>
+Inside it, create a directory for an out-of-source build of the code:
+
+```bash
+   mkdir build
+```
+Of course, you can name that directory whatever you like. Now enter this new "build" directory
+
+```bash
+   cd build
+```
+
+**Step 2: configure with CMake**<br/>
+Next, perform the configuration using cmake:
+```bash
+   cmake [-DCMAKE_INSTALL_PREFIX=path/to/installation/directory] ..
+```
+The definition of a install prefix is optional if you have root access to the machine. If this is not the case, you should set the install prefix to a directory for which you have write access (if you followed our suggestion of creating a virtual environment, see [above](), you should provide the path to this very environment). In any case, make sure that in `path/to/installation/directory` there are the subdirectories `bin`, `lib`, `include` and `share`.
+
+**Step 3: compile**<br/>
+To compile the code, just type
+```bash
+   make
+```
+
+**Step 4: install**<br/>
+To install it, type
+```bash
+   make install
+```
+In case you have not configured the install prefix correctly in the configuration step, this step will not work and throw an error message like
+
+```bash
+   CMake Error at /path/to/EuclidEmulator/libeuc/build/cmake_install.cmake:41 (file):
+   file INSTALL cannot copy file
+   "/path/to/EuclidEmulator/libeuc/build/libeucemu.a" to
+   "/usr/local/lib/libeucemu.a".
+   Call Stack (most recent call first):
+   cmake_install.cmake:82 (include)
+
+   make: *** [Makefile:118: install] Error 1
+```
+In this case just `cd` out of your build directory, delete it, create it again (otherwise cmake will remember your old but wrong configuration settings), enter it and follow the steps 2 to 4 again with the correct settings. 

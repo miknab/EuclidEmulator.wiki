@@ -1,1 +1,2 @@
-intro goes here
+Current challenges of precision cosmology such as e.g. the study of the non-linear regime of cosmic structure formation, requires theoretical tools able to predict
+ cosmological observables in fractions of a second at the 1% level or better over the entire wave number (k) and redshift (z) range of interest. While state-of-the-art cosmological N-body simulations can extremely accurate, they are computationally expensive as both large simulation volumes and high mass resolutions are needed to reach such a level of accuracy.

@@ -113,3 +113,8 @@ In case you have not configured the install prefix correctly in the configuratio
    make: *** [Makefile:118: install] Error 1
 ```
 In this case just `cd` out of your build directory, delete it, create it again (otherwise cmake will remember your old but wrong configuration settings), enter it and follow the steps 2 to 4 again with the correct settings. 
+
+### Installing the command line interface (CLI) only
+Once you have downloaded the code (and, if necessary, extracted the archive), enter the directory called `CLI`. 
+
+The rest of the building and installing procedure is identical to the one for the building and installation of the python package (see above).

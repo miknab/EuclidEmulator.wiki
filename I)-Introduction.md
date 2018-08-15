@@ -1,2 +1,4 @@
-Current challenges of precision cosmology such as e.g. the study of the non-linear regime of cosmic structure formation, requires theoretical tools able to predict
+Current challenges of precision cosmology, such as e.g. the study of the non-linear regime of cosmic structure formation, requires theoretical tools able to predict
  cosmological observables in fractions of a second at the 1% level or better over the entire wave number (k) and redshift (z) range of interest. While state-of-the-art cosmological N-body simulations can extremely accurate, they are computationally expensive as both large simulation volumes and high mass resolutions are needed to reach such a level of accuracy.
+
+Cosmic emulators such as EuclidEmulator provide a fast alternative to reliably predict cosmological observables. Emulation makes use of pre-evaluated simulations for a relatively small set of cosmologies in a given parameter space. Having this data available, a surrogate model for a desired cosmological observable can be computed. This surrogate model computes the desired quantity for a given input cosmology within fractions of a second on a usual desktop machine.

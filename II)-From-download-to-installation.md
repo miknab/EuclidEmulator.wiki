@@ -43,8 +43,27 @@ Once you have created your virtual environment, enter it and activate it. Now yo
 There are multiple ways to download EuclidEmulator
 
 **Clone the GitHub repository**<br/>
+This approach is recommended if you want to stay up-to-date with the developments of EuclidEmulator from our side or if you want to contribute to it.
 
-**Download a zipped version of the repository **<br/>
+On the [main page](https://github.com/miknab/EuclidEmulator) of this repository you can hit the green "Clone or download" button. Fire up a command line terminal and enter 
 
-**Download the master of the repository with `wget`**<br/>
-## Configuration
+```bash
+   git clone https://github.com/miknab/EuclidEmulator
+```
+
+or similar with `ssh` instead of `https` (however, if you want to use `ssh` you need to sign in to GitHub). 
+
+**Download a (g)zipped version of the repository **<br/>
+In case a snap shot of the current version of EuclidEmulator is enough for you and you do not intend to stay up-to-date with the developments nor do you intend to push contributions, you can also download the repository.
+
+Clicking on the green "Clone or download" button on the [main page](https://github.com/miknab/EuclidEmulator) of this repository you will see drop-down menu with a "Download ZIP" button. Click on it and the download starts.
+
+Alternatively, you can download the `master` branch of the repository from your command line terminal via
+
+```bash
+   wget https://github.com/miknab/EuclidEmulator/archive/master.tar.gz
+```
+
+In both cases, extract the downloaded archive and enter it to continue.
+
+## Building and Installing the Code

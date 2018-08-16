@@ -76,15 +76,7 @@ The labels in the first line of this file will be used as labels in the resultin
 ```
 where we used a regular expression (regex) to specify the separator. As a result one obtains a list of three python dictionaries each containing one of the cosmologies specified in the parameter file (in order).
 
-#### Core functionality
-You may notice that import _e2py_ as explained above will only provide the following functions
-* `e2py.read_parfile` (reads in cosmologies from a parameter file)
-* `e2py.get_boost` (emulates boost factors)
-* `e2py.get_plin` (computes linear power spectra)
-* `e2py.get_pnonlin` (computes non-linear power spectra)
-* `e2py.sgaldist` (computes source galaxy distributions for weak lensing analyses)
-
-while all other items are modules. This is because a user is expected to mainly use these functions and not functions inside the sub-modules.
+#### Core functionality: Computing boost factors and power spectra
 
 #### Further functionality
 

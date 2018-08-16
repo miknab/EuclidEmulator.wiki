@@ -22,6 +22,7 @@ Input values outside this range will produce an error. Notice that these paramet
 ## Python wrapper _e2py_
 For the description of how to use the python package _e2py_ we assume that you followed the [installation instruction for EuclidEmulator](https://github.com/miknab/EuclidEmulator/wiki/II)-From-download-to-installation). You can now use _e2py_ and its functionality in a python interpreter or a jupyter notebook.
 
+#### Getting started
 Start by importing the _e2py_ package as usual:
 ```bash
    import e2py
@@ -53,6 +54,13 @@ will lead to the following output:
    File:        ~/anaconda2/lib/python2.7/site-packages/e2py/ee_observables.py
    Type:        function
 ```
+
+All modules and functions will be explained in more detail in the chapter [code structure]() of this wiki.
+
+#### Core functionality
+
+#### Further functionality
+
 ## Command line interface (CLI)
 #### General usage of the CLI
 An executable called "ee" will be created. To run the executable type 

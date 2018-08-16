@@ -20,7 +20,39 @@ The redshift has to be 0.0 <= _z_ <= 5.0.
 Input values outside this range will produce an error. Notice that these parameter ranges do *not* define the same parameter space as the one used to construct the emulator (reported in Knabenhans et al. 2018) but a smaller one. The reason for this is that emulation near the boundaries of the construction parameter space might not lead to accurate results.
 
 ## Python wrapper _e2py_
-For the description of how to use the python package _e2py_ we assume that you followed the [installation instruction for EuclidEmulator]()
+For the description of how to use the python package _e2py_ we assume that you followed the [installation instruction for EuclidEmulator](https://github.com/miknab/EuclidEmulator/wiki/II)-From-download-to-installation). You can now use _e2py_ and its functionality in a python interpreter or a jupyter notebook.
+
+Start by importing the _e2py_ package as usual:
+```bash
+   import e2py
+```
+Notice that this should work irrespective of your current working directory. In ipython, a jupyter notebook or most python IDEs you can now e.g. type `e2py.` and hit tab. The submodules and available will be listed. You can get more detailed information about each item in the usual why of typing its name in the python prompt and append a question mark (?). For example
+
+```python
+   e2py.get_boost?
+```
+
+will lead to the following output:
+
+```python
+   Signature:   e2py.get_boost(emu_pars_dict, redshifts)
+   Docstring:
+   Signature:   get_boost(emu_pars_dict, redshifts)
+
+   Description: Computes the non-linear boost factor for a cosmology
+                defined in EmuParsArr (a numpy array containing the
+                values for the 6 LCDM parameters) at specified
+                redshift stored in a list or numpy.array.
+
+   Input types: python dictionary (with the six cosmological parameters)
+                list or numpy.array
+
+   Output type: python dictionary
+
+   Related:     get_plin, get_pnonlin
+   File:        ~/anaconda2/lib/python2.7/site-packages/e2py/ee_observables.py
+   Type:        function
+```
 ## Command line interface (CLI)
 #### General usage of the CLI
 An executable called "ee" will be created. To run the executable type 

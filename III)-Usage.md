@@ -77,7 +77,19 @@ The labels in the first line of this file will be used as labels in the resultin
 where we used a regular expression (regex) to specify the separator. As a result one obtains a list of three python dictionaries each containing one of the cosmologies specified in the parameter file (in order).
 
 #### Core functionality: Computing boost factors and power spectra
+The main functionality of EuclidEmulator version 1.1 is the computation of dark matter power spectra _P_(_k_). The full non-linear _P_<sub>nonlin</sub>(_k_) is a product of the linear contribution _P_<sub>lin</sub>(_k_) and the so called boost factor _B_(_k_):
 
+<div align="center"> <i>P</i><sub>nonlin</sub>(<i>k</i>) = <i>P</i><sub>lin</sub>(<i>k</i>)<i>B</i>(<i>k</i>) </div>
+
+Each of these three functions can be accessed in EuclidEmulator. Assuming a cosmology is defined in a python dictionary called _MyCosmo_, the non-linear power spectrum can be computed via
+
+```python
+   z = 0.5 #setting the redshift to 0.5
+   Pnl = e2py.get_pnonlin(MyCosmo, z)
+```
+
+`Pnl` is again a dictionary of the format `{'Pnonlin': ..., 'Plin': ..., 'B': ..., 'k': ...}` . Notice that the function `get_pnonlin` also allows for the redshift variable `z` to be of type list or numpy.ndarrays. In this case the resulting `Pnl` is a nested dictionary where each of the fields `Pnonlin`, `Plin` and `B` is a dictionary itself with the labels `z1`, `z2`, `z3`,... referring to the individual redshifts specified in the redshift variable.
+   
 #### Further functionality
 
 ## Command line interface (CLI)

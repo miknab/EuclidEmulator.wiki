@@ -1,25 +1,23 @@
 ## General
-EuclidEmulator is meant to be easy to use and to provide certain flexibility. Hence both, a python package and a command line interface are provided as the first one is very convenient to use while the CLI might be easier to include into bigger pipelines. Below it described in detail how to work with each of these tools.
+EuclidEmulator is meant to be easy to use and to provide certain flexibility. Hence both, a python package and a command line interface are provided as the first one is very convenient to use while the CLI might be easier to include into bigger pipelines. Another reason to use the CLI could be that you prefer to work with CAMB instead of CLASS (the _e2py_ package sofar only supports CLASS).
 
-The underlying model used to construct this emulator is the six parameter model consisting of the five standard 
+Below it described in detail how to work with each of these tools.
+
+The underlying model used to construct this emulator is the six parameter model consisting of the dark energy equation of state parameter _w_<sub>0</sub> and the five standard &Lambda;CDM parameters being the baryonic energy density _&Omega;_<sub>b</sub>_h_<sup>2</sup>=&omega;<sub>b</sub>, the total matter energy density _&Omega;_<sub>m</sub>_h_<sup>2</sup>=_&omega;<sub>m</sub>, the spectral index _n_<sub>s</sub>, the Hubble parameter _h_ and the variance of the density fluctuation field _&sigma;_<sub>8</sub> which for the power spectrum is a normalization constant.
 
 ### Parameter ranges
-Irrespective of whether you use EuclidEmulator via the python package _e2py_ or the CLI, there is a fixed range for each cosmological parameter that has to be obeyed. For the emulation of the boost, the cosmological parameters have to be
-within the following ranges:
+Irrespective of whether you use EuclidEmulator via the python package _e2py_ or the CLI, there is a fixed range for each cosmological parameter that has to be obeyed. For the emulation of the boost, the cosmological parameters have to be within the following ranges:
 
-0.0217 <= &#969;<sub>b</sub>    <= 0.0233<br/>
-0.1326 <= &#969;<sub>m</sub>    <= 0.1526<br/>
-0.9345 <= n<sub>s</sub>     <= 0.9965<br/>
-0.6251 <= h       <= 0.7211<br/>
--1.250 <= w<sub>0</sub>     <= -0.750<br/>
-0.7684 <= &#963;<sub>8</sub> <= 0.8614<br/>
+0.0217 <= _&omega;_<sub>b</sub>    <= 0.0233<br/>
+0.1326 <= _&omega;_<sub>m</sub>    <= 0.1526<br/>
+0.9345 <= _n_<sub>s</sub>     <= 0.9965<br/>
+0.6251 <= _h_       <= 0.7211<br/>
+-1.250 <= _w_<sub>0</sub>     <= -0.750<br/>
+0.7684 <= _&sigma;_<sub>8</sub> <= 0.8614<br/>
 
-The redshift has to be 10<sup>-15</sup> <= z <= 5.
+The redshift has to be 0 <= _z_ <= 5.
 
 Input values outside this range will produce an error. Notice that these parameter ranges do *not* define the same parameter space as the one used to construct the emulator (reported in Knabenhans et al. 2018) but a smaller one. The reason for this is that emulation near the boundaries of the construction parameter space might not lead to accurate results.
-
-Notice that also z=0 will lead to an error (but setting z to a very small value like 1e-15 does the job). This will be fixed in the future.
-
 
 ## Python wrapper _e2py_
 ## Command line interface (CLI)

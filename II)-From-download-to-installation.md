@@ -53,7 +53,7 @@ On the [main page](https://github.com/miknab/EuclidEmulator) of this repository 
 
 or similar with `ssh` instead of `https` (however, if you want to use `ssh` you need to sign in to GitHub). 
 
-**Download a (g)zipped version of the repository **<br/>
+**Download a (g)zipped version of the repository** <br/>
 In case a snap shot of the current version of EuclidEmulator is enough for you and you do not intend to stay up-to-date with the developments nor do you intend to push contributions, you can also download the repository.
 
 Clicking on the green "Clone or download" button on the [main page](https://github.com/miknab/EuclidEmulator) of this repository you will see drop-down menu with a "Download ZIP" button. Click on it and the download starts.

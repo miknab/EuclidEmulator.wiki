@@ -55,8 +55,10 @@ When you want to emulate a full non-linear power spectrum, you really have to ma
 Known differences are:
 
 1.  CAMB and CLASS use om_cdm (the cold dark matter density &#969;<sub>cdm</sub>) instead of om_m (the total matter density
-    &#969;<sub>m</sub>). Make sure that the following relation is satisfied: 
-    <div align="center">&#969<sub>b</sub> + &#969<sub>cdm</sub> = &#969<sub>m</sub> </div>
+    _&omega;_<sub>m</sub>). Make sure that the following relation is satisfied: 
+
+    <div align="center"><i>&omega;</i><sub>b</sub> + <i>&omega;</i><sub>cdm</sub> = <i>omega;</i>&<sub>m</sub> </div>
+
     If you want to compute the non-linear power spectrum using a EuclidEmulated-boost for a real data set (like e.g. 
     Planck2015), you may find that the reported values doe not obey the above relation. This is most likely due to the fact
     that there is a small contribution due to neutrinos which is taken into account in that data set but not so in this 
@@ -68,4 +70,4 @@ Known differences are:
 2.  CAMB and CLASS do usually not accept sigma_8 as a parameter for normalization of the power spectrum but rather use A_s. In
     order to convert these two parameters into each other in the context of using EuclidEmulator, you have to use the same
     conversion as is used in the EuclidEmulator code. Convert the parameters using the following proportionality:<br/>
-    <div align="center"> _A_<sub>s</sub>/(2.215 * 10^(-9)) = (_&sigma;<sub>8</sub>/0.8496)^2
+    <div align="center"> <i>A</i><sub>s</sub>/(2.215 * 10^(-9)) = (<i>&sigma;</i><sub>8</sub>/0.8496)^2</div>

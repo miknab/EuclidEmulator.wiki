@@ -3,7 +3,7 @@ EuclidEmulator is meant to be easy to use and to provide certain flexibility. He
 
 Below it described in detail how to work with each of these tools.
 
-The underlying model used to construct this emulator is the six parameter model consisting of the dark energy equation of state parameter _w_<sub>0</sub> and the five standard &Lambda;CDM parameters being the baryonic energy density _&Omega;_<sub>b</sub>_h_<sup>2</sup>=&omega;<sub>b</sub>, the total matter energy density _&Omega;_<sub>m</sub>_h_<sup>2</sup>=_&omega;<sub>m</sub>, the spectral index _n_<sub>s</sub>, the Hubble parameter _h_ and the variance of the density fluctuation field _&sigma;_<sub>8</sub> which for the power spectrum is a normalization constant.
+The underlying model used to construct this emulator is the six parameter model consisting of the dark energy equation of state parameter _w_<sub>0</sub> and the five standard &Lambda;CDM parameters being the baryonic energy density _&Omega;_<sub>b</sub>_h_<sup>2</sup>=_&omega;_<sub>b</sub>, the total matter energy density _&Omega;_<sub>m</sub>_h_<sup>2</sup>=_&omega;_<sub>m</sub>, the spectral index _n_<sub>s</sub>, the Hubble parameter _h_ and the variance of the density fluctuation field _&sigma;_<sub>8</sub> which for the power spectrum is a normalization constant.
 
 ### Parameter ranges
 Irrespective of whether you use EuclidEmulator via the python package _e2py_ or the CLI, there is a fixed range for each cosmological parameter that has to be obeyed. For the emulation of the boost, the cosmological parameters have to be within the following ranges:
@@ -20,6 +20,7 @@ The redshift has to be 0.0 <= _z_ <= 5.0.
 Input values outside this range will produce an error. Notice that these parameter ranges do *not* define the same parameter space as the one used to construct the emulator (reported in Knabenhans et al. 2018) but a smaller one. The reason for this is that emulation near the boundaries of the construction parameter space might not lead to accurate results.
 
 ## Python wrapper _e2py_
+For the description of how to use the python package _e2py_ we assume that you followed the [installation instruction for EuclidEmulator]()
 ## Command line interface (CLI)
 #### General usage of the CLI
 An executable called "ee" will be created. To run the executable type 

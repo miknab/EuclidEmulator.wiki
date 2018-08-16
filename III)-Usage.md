@@ -15,44 +15,24 @@ Irrespective of whether you use EuclidEmulator via the python package _e2py_ or 
 -1.250 <= _w_<sub>0</sub>     <= -0.750<br/>
 0.7684 <= _&sigma;_<sub>8</sub> <= 0.8614<br/>
 
-The redshift has to be 0 <= _z_ <= 5.
+The redshift has to be 0.0 <= _z_ <= 5.0.
 
 Input values outside this range will produce an error. Notice that these parameter ranges do *not* define the same parameter space as the one used to construct the emulator (reported in Knabenhans et al. 2018) but a smaller one. The reason for this is that emulation near the boundaries of the construction parameter space might not lead to accurate results.
 
 ## Python wrapper _e2py_
 ## Command line interface (CLI)
+#### General usage of the CLI
 An executable called "ee" will be created. To run the executable type 
 
-./ee <&#969;<sub>b</sub>> <&#969;<sub>m</sub>> <n<sub>s</sub>> \<h\> <w<sub>0</sub>> <&#963;<sub>8</sub>> \<z\>
+ee <&#969;<sub>b</sub>> <&#969;<sub>m</sub>> <n<sub>s</sub>> \<h\> <w<sub>0</sub>> <&#963;<sub>8</sub>> \<z\>
 
-where the seven parameter correspond to the five standard &#923;CDM parameters, the DE equation of state parameter w<sub>0</sub> and redshift z. The first column of the produced output corresponds to the k-mode values at which the boost factor (given in the second column) is measured.
+Here we assume that the executable `ee` is located in a directory in your `$PATH`. The first column of the produced output corresponds to the k-mode values at which the boost factor (given in the second column) is measured. To store this reult in a file, just use output redirection, i.e. append " > BoostFile.dat" to the command above.
+
 
 WE URGE EVERYONE TO READ AT LEAST THE SECTION ABOUT PITFALLS (see below).
 
-## User guide
 
-=============================== I M P O R T A N T ===============================<br/>
-!!! PLEASE READ THE SECTION ABOUT PITFALLS BELOW IN ORDER TO ENSURE CORRECT RESULTS !!!
-============================================================================<br/>
-
-1. Prerequisites:<br/>
-   * GNU Scientific Library (GSL)
-   * Python2.7 together with numpy, scipy and matplotlib (for post-processing only)
-   * CLASS (for post-processing only)
-   
-2. Building the code:<br/>
-   Type "make". An executable called "ee" will be created.
-
-   Make sure not to move the files cosmo.c, cosmo.h and ee.dat.
-   They have to be in the same directory as EuclidEmulator.c and
-   the executable ee.
-
-3. Usage:<br/>
-   ./ee <&#969;<sub>b</sub>> <&#969;<sub>m</sub>> <n<sub>s</sub>> \<h\> <w<sub>0</sub>> <&#963;<sub>8</sub>> \<z\>
-
-   This will print the resulting boost factor to standard output. To store
-   it in a file, just use output redirection, i.e. append " > BoostFile.dat"
-   to the command above.
+   This will print the resulting boost factor to standard output. 
 
 4. Computation of the full non-linear power spectrum:<br/>
    1. Produce a linear power spectrum with a Boltzmann code.

@@ -39,18 +39,16 @@ The result is stored in a file called `myResult.dat`.
 #### Post processing
 WE URGE EVERYONE TO READ AT LEAST THE SECTION ABOUT PITFALLS (see below).
 
+You may want to compute full non-linear power spectra from the boost factors you calculated with EuclidEmulator. In this case proceed as follows:
 
-   This will print the resulting boost factor to standard output. 
-
-4. Computation of the full non-linear power spectrum:<br/>
    1. Produce a linear power spectrum with a Boltzmann code.
    2. Interpolate the linear power spectrum (we suggest a cubic spline interpolation in log space.
    3. Evaluate the interpolated liner power spectrum at the k modes of the emulated boost.
    4. Multiply the boost with the resulting linear power spectrum.
 
-The script `example.sh` includes commands to perform step iv (assuming you have CLASS installed already and your CLASS file explanatory.ini has never been changed). Please change the path to the directory where your CLASS executable is located. Executing `example.sh` will sequentially compute the boost spectrum using EuclidEmulator, compute the corresponding linear power spectrum with CLASS, and finally call `GetPnonlin.py` to compute the non-linear power spectrum.
+The script `example.sh` in the `example` directory includes commands to perform these four steps (assuming you have CLASS installed already and your CLASS file explanatory.ini has never been changed). Please change the path to the directory where your CLASS executable is located. Executing `example.sh` will sequentially compute the boost spectrum using EuclidEmulator, compute the corresponding linear power spectrum with CLASS, and finally call `GetPnonlin.py` to compute the non-linear power spectrum.
 
-## Pitfalls
+#### Pitfalls of the EuclidEmulator CLI
 
 When you want to emulate a full non-linear power spectrum, you really have to make sure that you specify the exact same cosmology for EuclidEmulator to produce the boost factor and for the Boltzmann code you use to predict the linear power spectrum. Often, the parametrization of cosmologies used in the Boltzmann solvers is different than the one used by EuclidEmulator. Make sure the different parametrizations define the exact same cosmology!
 

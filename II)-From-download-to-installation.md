@@ -121,4 +121,9 @@ In this case just `cd` out of your build directory, delete it, create it again (
 ### Installing the command line interface (CLI) only
 Once you have downloaded the code (and, if necessary, extracted the archive), enter the directory called `CLI`. 
 
-The rest of the building and installing procedure is identical to the one for the building and installation of the python package (see above).
+The first four steps of the building and installing procedure are 100% identical to the one for the building and installation of the python package (see above). But there is an optional fifth step:
+
+**Step 5: Add installation folder to `$PATH`**<br/>
+*If you have root access, this step is probably not necessary (but you can double-check to be on the safe side)*.
+
+In order to make your life easy you may want to add the installation folder to your `$PATH` by e.g. modifying your bashrc or bash_profile file accordingly. If you prefer not to do so, remember that you'll have to call the executable by providing the path every time, i.e. instead of just `ee` you would have to type `path/to/installation/directory/ee`.

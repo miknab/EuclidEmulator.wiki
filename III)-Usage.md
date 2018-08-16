@@ -57,7 +57,22 @@ will lead to the following output:
 
 All modules and functions will be explained in more detail in the chapter [code structure]() of this wiki.
 
+#### Definition of a cosmology
+All functions in _e2py_ expect cosmologies to be defined in python dictionaries like so
+```python
+   MyCosmo = {'om_b': 0.0219961, 'om_m': 0.1431991, 'n_s': 0.96, 'h': 0.67, 'w_0': -1.0, 'sigma_8': 0.83}
+```
+The keys have to be exactly the ones mentioned in this example. You can either define a cosmology this way manually or you can use the function `read_parfile` in order to read in a parameter file (this allows to read in several cosmologies at once). 
+
 #### Core functionality
+You may notice that import _e2py_ as explained above will only provide the following functions
+* `e2py.read_parfile` (reads in cosmologies from a parameter file)
+* `e2py.get_boost` (emulates boost factors)
+* `e2py.get_plin` (computes linear power spectra)
+* `e2py.get_pnonlin` (computes non-linear power spectra)
+* `e2py.sgaldist` (computes source galaxy distributions for weak lensing analyses)
+
+while all other items are modules. This is because a user is expected to mainly use these functions and not functions inside the sub-modules.
 
 #### Further functionality
 

@@ -62,7 +62,19 @@ All functions in _e2py_ expect cosmologies to be defined in python dictionaries 
 ```python
    MyCosmo = {'om_b': 0.0219961, 'om_m': 0.1431991, 'n_s': 0.96, 'h': 0.67, 'w_0': -1.0, 'sigma_8': 0.83}
 ```
-The keys have to be exactly the ones mentioned in this example. You can either define a cosmology this way manually or you can use the function `read_parfile` in order to read in a parameter file (this allows to read in several cosmologies at once). 
+The keys have to be exactly the ones mentioned in this example. You can either define a cosmology this way manually or you can use the function `read_parfile` in order to read in a parameter file (this allows to read in several cosmologies at once). As an example, the file `example/TestParFile.csv` contains three cosmologies and looks as follows
+```bash
+   om_b       om_m       n_s    h         w_0   sigma_8
+   0.0219961  0.1431991  0.96   0.67    -1.00      0.83
+   0.02312    0.1501     0.956  0.72    -0.89      0.81
+   0.02173    0.1399     0.968  0.71    -0.95      0.80
+```
+The labels in the first line of this file will be used as labels in the resulting dictionaries. So, in principle any labels can be used and they can be used in any order. If you use a different set of variables, though, you are responsible yourself to convert the parameters such that they match the EuclidEmulator parameters introduced above. Further, while by default the separator between labels and values is assumed to be ",", other seperators are allowed as well as is shown in this very example where a varying number of whitespaces is used as a separator. This `TestParFile.csv` can be read in as follows:
+
+```python
+   e2py.read_parfile('/path/to/TestParFile.csv', sep='\s+')
+```
+where we used a regular expression (regex) to specify the separator.
 
 #### Core functionality
 You may notice that import _e2py_ as explained above will only provide the following functions

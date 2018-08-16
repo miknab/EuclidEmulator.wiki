@@ -74,7 +74,7 @@ The labels in the first line of this file will be used as labels in the resultin
 ```python
    e2py.read_parfile('/path/to/TestParFile.csv', sep='\s+')
 ```
-where we used a regular expression (regex) to specify the separator.
+where we used a regular expression (regex) to specify the separator. As a result one obtains a list of three python dictionaries each containing one of the cosmologies specified in the parameter file (in order).
 
 #### Core functionality
 You may notice that import _e2py_ as explained above will only provide the following functions

@@ -24,11 +24,19 @@ Input values outside this range will produce an error. Notice that these paramet
 #### General usage of the CLI
 An executable called "ee" will be created. To run the executable type 
 
-ee <&#969;<sub>b</sub>> <&#969;<sub>m</sub>> <n<sub>s</sub>> \<h\> <w<sub>0</sub>> <&#963;<sub>8</sub>> \<z\>
+ee <_&omega;_<sub>b</sub>> <_&omega;_<sub>m</sub>> <_n_<sub>s</sub>> \<_h_\> <_w_<sub>0</sub>> <_&sigma;_<sub>8</sub>> \<_z_\>
 
 Here we assume that the executable `ee` is located in a directory in your `$PATH`. The first column of the produced output corresponds to the k-mode values at which the boost factor (given in the second column) is measured. To store this reult in a file, just use output redirection, i.e. append " > BoostFile.dat" to the command above.
 
+#### Example
+Here we give an example for the usage of the CLI using the Euclid reference cosmology at redshift _z_=0.5:
 
+```bash
+   ee 0.0219961 0.1431991 0.96 0.67 -1.0 0.83 0.5 > myResult.dat
+```
+The result is stored in a file called `myResult.dat`.
+
+#### Post processing
 WE URGE EVERYONE TO READ AT LEAST THE SECTION ABOUT PITFALLS (see below).
 
 

@@ -1,6 +1,10 @@
-# General
-## Parameter ranges
-For the emulation of the boost, the cosmological parameters have to be
+## General
+EuclidEmulator is meant to be easy to use and to provide certain flexibility. Hence both, a python package and a command line interface are provided as the first one is very convenient to use while the CLI might be easier to include into bigger pipelines. Below it described in detail how to work with each of these tools.
+
+The underlying model used to construct this emulator is the six parameter model consisting of the five standard 
+
+### Parameter ranges
+Irrespective of whether you use EuclidEmulator via the python package _e2py_ or the CLI, there is a fixed range for each cosmological parameter that has to be obeyed. For the emulation of the boost, the cosmological parameters have to be
 within the following ranges:
 
 0.0217 <= &#969;<sub>b</sub>    <= 0.0233<br/>
@@ -17,8 +21,8 @@ Input values outside this range will produce an error. Notice that these paramet
 Notice that also z=0 will lead to an error (but setting z to a very small value like 1e-15 does the job). This will be fixed in the future.
 
 
-# Python wrapper _e2py_
-# Command line interface (CLI)
+## Python wrapper _e2py_
+## Command line interface (CLI)
 An executable called "ee" will be created. To run the executable type 
 
 ./ee <&#969;<sub>b</sub>> <&#969;<sub>m</sub>> <n<sub>s</sub>> \<h\> <w<sub>0</sub>> <&#963;<sub>8</sub>> \<z\>

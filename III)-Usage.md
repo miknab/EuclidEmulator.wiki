@@ -99,9 +99,17 @@ The `get_boost` function is called in exactly the same way
 
 while for calling `get_plin` one has to provide in addition a vector of _k_ values at which CLASS/classee evaluates the linear power spectrum.
 
-**What happens behind the scenes when calling `get_pnonlin`:** When you compute the non-linear power spectrum with EuclidEmulator, first the `get_boost` is run which calls the actual wrapper of the core of EuclidEmulator, a static C library called libeuc.a. A dictionary containing a set of _k_ values and the corresponding boost values is returned. _THE VECTOR WITH_ k _VALUES RETURNED BY `get_boost` IS ALWAYS THE SAME_. With the same cosmology and the additional information at what _k_ values the boost factor was computed, `get_plin`is called for the same redshift values as `get_pnonlin`. The linear power spectrum is computed with classee, a patched version of the official classy which is the python wrapper of the CLASS code. For more information about ClassPatch and classee, please see the [GitHub page of ClassPatch](https://github.com/miknab/ClassPatch). The resulting linear power spectrum and the boost factor are multiplied to get the non-linear power spectra. Notice that all interpolation is done inside classee.
+**What happens behind the scenes when calling `get_pnonlin`:** When you compute the non-linear power spectrum with EuclidEmulator, first the `get_boost` is run which calls the actual wrapper of the core of EuclidEmulator, a static C library called `libeuc.a. A dictionary containing a set of _k_ values and the corresponding boost values is returned. _THE VECTOR WITH_ k _VALUES RETURNED BY `get_boost` IS ALWAYS THE SAME_. With the same cosmology and the additional information at what _k_ values the boost factor was computed, `get_plin`is called for the same redshift values as `get_pnonlin`. The linear power spectrum is computed with classee, a patched version of the official classy which is the python wrapper of the CLASS code. For more information about ClassPatch and classee, please see the [GitHub page of ClassPatch](https://github.com/miknab/ClassPatch). The resulting linear power spectrum and the boost factor are multiplied to get the non-linear power spectra. Notice that all interpolation is done inside classee.
 
 #### Further functionality
+There is further functionality "hidden" in the EuclidEmulator code. Apart from the function `get_pconv` in the `ee_observables` module (which is still disabled), this further functionality is in the module `_ee_lens` or or in `_internal`. Notice that we follow the common pythonic naming scheme by prepending these module names with a "_" to make clear that they should be considered "private". The reason for this is that these modules contain functions that are not yet tested enough.
+
+***If you manually import and use any module whose name starts with a "_", we do not take any responsibility for the outcome.***
+
+Many functions will become "public" in the future as soon as they have undergone enough testing.
+
+#### Auxiliary functions
+There is a hand full of auxiliary functions available in _e2py_. What they do in detail and how they have to be called is described in their docstrings and in the [code structure]() part of this wiki.
 
 ## Command line interface (CLI)
 #### General usage of the CLI

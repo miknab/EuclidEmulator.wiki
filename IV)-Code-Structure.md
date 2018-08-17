@@ -68,6 +68,7 @@ Next, the actual emulation is performed by plugging in all the data into the SPC
 There is an additional interpolation step at the end of this function that allows for any input redshift value (as long as it respects the range). This is necessary as we only have simulation data from a discrete set of 100 different redshifts. To this end, we need information about the time evolution in the given input cosmology which we get from functions in `cosmo.c`.
 
 ### `cosmo.c`
+This file is part of the [pkdgrav3](www.pkdgrav.com) code (D. Potter & J. Stadel) that was used to produce the cosmological N-body simulations underlying this emulator. It contains (amongst others) the `csmExp2Time` function that is relevant for EuclidEmulator: It converts for a given cosmology the cosmological scale factor _a_ into time.
 
 ## CLI: the command line interface
 ## wrapper: the python wrapper

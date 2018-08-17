@@ -71,6 +71,12 @@ There is an additional interpolation step at the end of this function that allow
 This file is part of the [pkdgrav3](www.pkdgrav.com) code (D. Potter & J. Stadel) that was used to produce the cosmological N-body simulations underlying this emulator. It contains (amongst others) the `csmExp2Time` function that is relevant for EuclidEmulator: It converts for a given cosmology the cosmological scale factor _a_ into time.
 
 ## CLI: the command line interface
+This subdirectory contains the code for the command line interface to the core library `libeuc.a`. This interface consists of two code files:
+
+* `EuclidEmulator.h`: The header file for `EuclidEmulator.c`
+* `master.c`: contains the `main` function callable from the command line
+
+
 ## wrapper: the python wrapper
 ### Shared object library
 ### The e2py python package

@@ -1,4 +1,4 @@
-This user manual should provide a more in-depth explanation of how to use EuclidEmulator. If you are more interested in a quick start, please refer to the [README](https://github.com/miknab/EuclidEmulator/README.md).
+This user manual should provide a more in-depth explanation of how to use EuclidEmulator. If you are more interested in a quick start, please refer to the [README](https://github.com/miknab/EuclidEmulator#quick-start).
 
 ## General
 EuclidEmulator is meant to be easy to use and to provide certain flexibility. Hence both, a python package and a command line interface are provided as the first one is very convenient to use while the CLI might be easier to include into bigger pipelines. Another reason to use the CLI could be that you prefer to work with CAMB instead of CLASS (the _e2py_ package sofar only supports CLASS).

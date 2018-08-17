@@ -14,8 +14,25 @@ Additional material is given in
 
 Below we guide the reader through all the components and explain how they work.
 
+## Background information
+For a fully detailed discussion of how the emulator was constructed, please read the publication Knabenhans et al. (2018). Here, we only give the minimum amount of information needed to follow the explanations below.
+
+### EuclidEmulator is based on pre-evaluated cosmological simulations
+For the construction of EuclidEmulator version 1.x cosmological dark matter-only simulations were run for a set of 100 cosmologies inside the 6D parameter space discussed in [Usage](<https://github.com/miknab/EuclidEmulator/III)-Usage>).
 ## libeuc: the actual emulator
-In the `libeuc` subdirectory, there are two C-code (.c) files, each with a corresponding header (.h) file: `cosmo.c`, `EuclidEmulator.c` and `cosmo.h`, `EuclidEmulator.h.in` (the latter file is a configurable header, hence the extension ".h.in").
+In the `libeuc` subdirectory, there are two C-code (.c) files, each with a corresponding header (.h) file: 
+* `cosmo.c`
+* `EuclidEmulator.c`
+* `cosmo.h`
+* `EuclidEmulator.h.in` (this file is a configurable header, hence the extension ".h.in").
+
+and in addition a binary data file called `ee.dat`. Compiling these codes results in the static library `libeuc.a` which is the core of EuclidEmulator. This library is used by both the CLI and the _e2py_ wrapper.
+
+### `EuclidEmulator.c`
+The code in this file emulates boost factors, non-linear corrections to matter power spectra. This is done by reading in binary file `ee.dat`.  
+
+### `cosmo.c`
+
 ## CLI: the command line interface
 ## wrapper: the python wrapper
 ### Shared object library

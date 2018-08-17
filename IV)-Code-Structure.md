@@ -65,7 +65,7 @@ In this function, first of all, the data file `ee.dat` is mapped into your compu
 
 Next, the actual emulation is performed by plugging in all the data into the SPCE in order to compute the principal component weights. We then multiply them with the principal component functions. 
 
-There is an additional interpolation step at the end of this function that allows for any input redshift value (as long as it respects the range). This is necessary as we only have simulation data from a discrete set of 100 different redshifts.
+There is an additional interpolation step at the end of this function that allows for any input redshift value (as long as it respects the range). This is necessary as we only have simulation data from a discrete set of 100 different redshifts. To this end, we need information about the time evolution in the given input cosmology which we get from functions in `cosmo.c`.
 
 ### `cosmo.c`
 

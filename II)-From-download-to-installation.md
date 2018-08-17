@@ -2,8 +2,9 @@
 The EuclidEmulator is so far written to work on Linux and MacOS. It has been tested with the following operating systems 
 
 * Scientific Linux release 6.9
-* Linux openSUSE LEAP 15.0 
-* MacOS X High Sierra
+* Linux openSUSE LEAP 15.0
+* macOS Sierra (10.12.6) 
+* macOS High Sierra (10.13.6)
 
 ## Dependencies
 The code depends on a couple of third party libraries. Some of them are needed in all cases (termed "REQUIRED"), some are optional in the sense that you can still use EuclidEmulator if they are not installed on your machine, but the functionality is severely reduced (basically to the core functionality of emulating the dark matter boost factor). We ***highly recommend*** to install all dependencies as only then the full power of EuclidEmulator can be exploited.

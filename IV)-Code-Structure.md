@@ -1,8 +1,25 @@
-# Core functionality: The actual emulator
-# The command line interface
-# The python wrapper
-## Shared object library
-## The e2py python package
+On this page we describe the structure and the components of the EuclidEmulator code in great detail.
+
+## Overview
+The full EuclidEmulator code (version 1.1) consists of 3 main parts plus some additional material all of which is structured in separate subdirectories for the sake of cleanliness. The three main parts are:
+
+* `libeuc`, containing the code for a static C library that provides the actual emulator
+* `CLI`, containing the C code for a command line interface to use the emulator
+* `wrapper`, containing the python wrapper _e2py_ of EuclidEmulator
+
+Additional material is given in
+
+* the `ClassPatch` directory that contains a file `ClassPatch.README.txt` giving information about how to install ClassPatch that is needed in order to compute fully non-linear power spectra with the python wrapper _e2py_.
+* the `example` directory containing example scripts for both the CLI and the python wrapper together with plots that show some results produced with EuclidEmulator.
+
+Below we guide the reader through all the components and explain how they work.
+
+## libeuc: the actual emulator
+In the `libeuc` subdirectory, there are two C-code (.c) files, each with a corresponding header (.h) file: `cosmo.c`, `EuclidEmulator.c` and `cosmo.h`, `EuclidEmulator.h.in` (the latter file is a configurable header, hence the extension ".h.in").
+## CLI: the command line interface
+## wrapper: the python wrapper
+### Shared object library
+### The e2py python package
 
 
 #OLD

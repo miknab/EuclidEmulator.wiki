@@ -21,16 +21,16 @@ _This section gives some additional information that may fill some logical gaps 
 For a fully detailed discussion of how the emulator was constructed, please read the publication Knabenhans et al. (2018). Here, we only give the minimum amount of information needed to follow the explanations below.
 
 ### EuclidEmulator is based on pre-evaluated cosmological simulations
-For the construction of EuclidEmulator version 1.x cosmological dark matter-only simulations were run for a set of 100 cosmologies inside the 6D parameter space discussed in [Usage](<https://github.com/miknab/EuclidEmulator/wiki/III)-Usage#parameter-ranges>) (although the exact parameter ranges used are slightly larger in order to avoid edge effects). How these 100 cosmologies were chosen is also described in the publication. From these simulations we computed the corresponding boost factors. For each simulation, the boost factor was measured at 100 different redshift values between _z_<sub>initial</sub>=200.0 and _z_<sub>final</sub>=0.0 at roughly 2000 different wave numbers (_k_ points). The resulting data hence consisted of roughly 20 million data points in a (6+2)-dimensional space, the six cosmological dimensions plus space (wave number _k_) and time (redshift _z_).
+For the construction of EuclidEmulator version 1.x cosmological dark matter-only simulations were run for a set of 100 cosmologies inside the 6D parameter space discussed in [Usage](<https://github.com/miknab/EuclidEmulator/wiki/III)-Usage#parameter-ranges>) (although the exact parameter ranges used are slightly larger in order to avoid edge effects). How these 100 cosmologies were chosen is also described in the publication. From these simulations we computed the corresponding boost factors. For each simulation, the boost factor was measured at 100 different redshift values between _z_<sub>initial</sub>=200.0 and _z_<sub>final</sub>=0.0 at roughly 2000 different wave numbers (_k_ points). The resulting data hence consisted of roughly 20 million data points in a (6+2)-dimensional space, the six cosmological dimensions plus space (wave number _k_) and time (redshift _z_). Notice that the vector of _k_ values is identical for all boost factors due to how the simulations were set up.
 
 ### Data post-processing
 1. **Principal component analysis**<br/>
    A principal component analysis was performed in order to expand the boost factor functions in a series in which each summand is a product of a cosmology dependent coefficient ("weight") and a space-time dependent principal component (i.e. a function of _k_ and _z_). 
 
 2. **Polynomial chaos expansion (PCE) of principal component weights**<br/>
-   Strictly speaking, EuclidEmulator emulates only the principal component weights. Applying sparse polynomial chaos expansion (SPCE, details can be as well found in Knabenhans et al., 2018 and references therein) EuclidEmulator estimates the values of the principal component weights for cosmologies _in between_ the 100 sampled sets of cosmological parameters for which actual simulations were run. A SPCE is a kind of series expansion in terms of ortho-normal basis functions.
+   Strictly speaking, EuclidEmulator emulates only the principal component weights. Applying sparse polynomial chaos expansion (SPCE, details can be as well found in Knabenhans et al., 2018 and references therein) EuclidEmulator estimates the values of the principal component weights for cosmologies _in between_ the 100 sampled sets of cosmological parameters for which actual simulations were run. A SPCE is a kind of series expansion in terms of ortho-normal basis functions (in our case these are normalized Legendre polynomials).
 
-To summarize, the emulation itself is the very (double) series expansion described above. To evaluate it, one hence needs the principal component functions, the SPCE basis functions evaluated at a specific cosmology and their coefficients. All this data is compiled in the binary data file `ee.dat`.
+To summarize, the emulation itself is the very (double) series expansion described above. To evaluate it, one hence needs the principal component functions, the set of multi-indices specifying which ortho-normal basis functions have to be used and their coefficients. All this data is compiled in the binary data file `ee.dat` (in the `libeuc` subdirectory).
 
 ## libeuc: the actual emulator
 In the `libeuc` subdirectory, there are two C-code (.c) files, each with a corresponding header (.h) file: 
@@ -42,7 +42,30 @@ In the `libeuc` subdirectory, there are two C-code (.c) files, each with a corre
 and in addition a binary data file called `ee.dat`. Compiling these codes results in the static library `libeuc.a` which is the core of EuclidEmulator. This library is used by both the CLI and the _e2py_ wrapper.
 
 ### `EuclidEmulator.c`
-The code in this file emulates boost factors, non-linear corrections to matter power spectra. This is done by reading in binary file `ee.dat`.  
+The code in this file consists of a single function (which you will NEVER have to directly interact with)
+
+```C
+   void EucEmu(double *CosmoParams, double *Redshifts, int len_z, double **kVals, int *nkVals, double **Boost, int *nBoost)
+```
+
+that emulates boost factors, non-linear corrections to matter power spectra. The arguments of this function are:
+
+1. input parameters:
+* `*CosmoParams`: a pointer to the input set of cosmological parameters
+* `*Redshifts`: a pointer to the input set of redshift values
+* `len_z`: the number of input redshift values
+
+2. containers for output parameters:
+* `**kVals`: container for the output vector containing the wave numbers
+* `*nkVals`: container for the length of the output vector containing the wave numbers
+* `**Boost`: container for the output boost factor values
+* `*nBoost`: container for the length of the output boost factor values
+
+In this function, first of all, the data file `ee.dat` is mapped into your computer's memory (as the data file is relatively heavy, this speeds up the reading process). Once this is done, the Legendre polynomials are computed up the maximally required polynomial order and evaluated for specified input cosmology. This step requires GSL.
+
+Next, the actual emulation is performed by plugging in all the data into the SPCE in order to compute the principal component weights. We then multiply them with the principal component functions. 
+
+There is an additional interpolation step at the end of this function that allows for any input redshift value (as long as it respects the range). This is necessary as we only have simulation data from a discrete set of 100 different redshifts.
 
 ### `cosmo.c`
 

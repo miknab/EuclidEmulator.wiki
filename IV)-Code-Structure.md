@@ -25,7 +25,10 @@ For the construction of EuclidEmulator version 1.x cosmological dark matter-only
    A principal component analysis was performed in order to expand the boost factor functions in a series in which each summand is a product of a cosmology dependent coefficient ("weight") and a space-time dependent principal component (i.e. a function of _k_ and _z_). 
 
 2. **Polynomial chaos expansion (PCE) of principal component weights**<br/>
-   Strictly speaking, EuclidEmulator emulates only the principal component weights. Applying sparse polynomial chaos expansion (details can be as well in Knabenhans et al., 2018 and references therein) EuclidEmulator estimates the values of the principal component weights for cosmologies _in between_ the 100 sampled sets of cosmological parameters for which actual simulations were run. 
+   Strictly speaking, EuclidEmulator emulates only the principal component weights. Applying sparse polynomial chaos expansion (SPCE, details can be as well found in Knabenhans et al., 2018 and references therein) EuclidEmulator estimates the values of the principal component weights for cosmologies _in between_ the 100 sampled sets of cosmological parameters for which actual simulations were run. A SPCE is a kind of series expansion in terms of ortho-normal basis functions.
+
+To summarize, the emulation itself is the very (double) series expansion described above. To evaluate it, one hence needs the principal component functions, the SPCE basis functions evaluated at a specific cosmology and their coefficients. All this data is compiled in the binary data file `ee.dat`.
+
 ## libeuc: the actual emulator
 In the `libeuc` subdirectory, there are two C-code (.c) files, each with a corresponding header (.h) file: 
 * `cosmo.c`

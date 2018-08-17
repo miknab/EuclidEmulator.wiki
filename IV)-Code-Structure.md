@@ -15,6 +15,9 @@ Additional material is given in
 Below we guide the reader through all the components and explain how they work.
 
 ## Background information
+
+_This section gives some additional information that may fill some logical gaps in the descriptions below. However, it is not too important at this stage. If you are going through this wiki for the first time, you can safely skip this section and come back later._
+
 For a fully detailed discussion of how the emulator was constructed, please read the publication Knabenhans et al. (2018). Here, we only give the minimum amount of information needed to follow the explanations below.
 
 ### EuclidEmulator is based on pre-evaluated cosmological simulations

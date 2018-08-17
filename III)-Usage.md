@@ -57,7 +57,7 @@ will lead to the following output:
    Type:        function
 ```
 
-All modules and functions will be explained in more detail in the chapter [code structure]() of this wiki.
+All modules and functions will be explained in more detail in the chapter [code structure](<https://github.com/miknab/EuclidEmulator/wiki/IV)-Code-Structure>) of this wiki.
 
 #### Definition of a cosmology
 All functions in _e2py_ expect cosmologies to be defined in python dictionaries like so
@@ -113,7 +113,7 @@ There is further functionality "hidden" in the EuclidEmulator code. Apart from t
 Many functions will become "public" in the future as soon as they have undergone enough testing.
 
 #### Auxiliary functions
-There is a hand full of auxiliary functions available in _e2py_. What they do in detail and how they have to be called is described in their docstrings and in the [code structure]() part of this wiki.
+There is a hand full of auxiliary functions available in _e2py_. What they do in detail and how they have to be called is described in their docstrings and in the [code structure](<https://github.com/miknab/EuclidEmulator/wiki/IV)-Code-Structure>) part of this wiki.
 
 ## Command line interface (CLI)
 #### General usage of the CLI

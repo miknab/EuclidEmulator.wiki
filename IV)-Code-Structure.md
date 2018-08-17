@@ -18,7 +18,14 @@ Below we guide the reader through all the components and explain how they work.
 For a fully detailed discussion of how the emulator was constructed, please read the publication Knabenhans et al. (2018). Here, we only give the minimum amount of information needed to follow the explanations below.
 
 ### EuclidEmulator is based on pre-evaluated cosmological simulations
-For the construction of EuclidEmulator version 1.x cosmological dark matter-only simulations were run for a set of 100 cosmologies inside the 6D parameter space discussed in [Usage](<https://github.com/miknab/EuclidEmulator/wiki/III)-Usage#parameter-ranges>).
+For the construction of EuclidEmulator version 1.x cosmological dark matter-only simulations were run for a set of 100 cosmologies inside the 6D parameter space discussed in [Usage](<https://github.com/miknab/EuclidEmulator/wiki/III)-Usage#parameter-ranges>) (although the exact parameter ranges used are slightly larger in order to avoid edge effects). How these 100 cosmologies were chosen is also described in the publication. From these simulations we computed the corresponding boost factors. For each simulation, the boost factor was measured at 100 different redshift values between _z_<sub>initial</sub>=200.0 and _z_<sub>final</sub>=0.0 at roughly 2000 different wave numbers (_k_ points). The resulting data hence consisted of roughly 20 million data points in a (6+2)-dimensional space, the six cosmological dimensions plus space (wave number _k_) and time (redshift _z_).
+
+### Data post-processing
+1. **Principal component analysis**<br/>
+   A principal component analysis was performed in order to expand the boost factor functions in a series in which each summand is a product of a cosmology dependent coefficient ("weight") and a space-time dependent principal component (i.e. a function of _k_ and _z_). 
+
+2. **Polynomial chaos expansion (PCE) of principal component weights**<br/>
+   Strictly speaking, EuclidEmulator emulates only the principal component weights. Applying sparse polynomial chaos expansion (details can be as well in Knabenhans et al., 2018 and references therein) EuclidEmulator estimates the values of the principal component weights for cosmologies _in between_ the 100 sampled sets of cosmological parameters for which actual simulations were run. 
 ## libeuc: the actual emulator
 In the `libeuc` subdirectory, there are two C-code (.c) files, each with a corresponding header (.h) file: 
 * `cosmo.c`

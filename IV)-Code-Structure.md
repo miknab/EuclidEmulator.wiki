@@ -76,7 +76,21 @@ This subdirectory contains the code for the command line interface to the core l
 * `EuclidEmulator.h`: The header file for `EuclidEmulator.c`
 * `master.c`: contains the `main` function callable from the command line
 
+When compiled, the resulting executable is named `ee`. If you install the CLI, `ee` is copied to your installation directory.
+The `EuclidEmulator.h` file is the same header file as described above in the section about the libeuc library. So we will focus here on the file `master.c`. The main function in this file reads in the command line parameters. It expects seven or more parameters corresponding to six cosmological parameters plus an arbitrary number of redshift values. Hence the call
 
+```bash
+   ee 0.0219961 0.1431991 0.96 0.67 -1.0 0.83 0.0
+```
+
+would compute the boost factor at redshift _z_=0.0 only while 
+```bash
+   ee 0.0219961 0.1431991 0.96 0.67 -1.0 0.83 0.0 1.0 2.0 3.0
+```
+would compute four boost factors at redshifts _z_=0.0, 1.0, 2.0 and 3.0. By default, `ee` prints the results to standard output. If you want to store the results in a file, please use output redirection to do so, i.e. for instance
+```bash
+   ee 0.0219961 0.1431991 0.96 0.67 -1.0 0.83 0.0 > boost_z0.0.dat
+```
 ## wrapper: the python wrapper
 ### Shared object library
 ### The e2py python package

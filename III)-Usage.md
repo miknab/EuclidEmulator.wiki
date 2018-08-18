@@ -119,7 +119,7 @@ There is a hand full of auxiliary functions available in _e2py_. What they do in
 #### General usage of the CLI
 An executable called "ee" will be created. To run the executable type 
 
-ee <_&omega;_<sub>b</sub>> <_&omega;_<sub>m</sub>> <_n_<sub>s</sub>> \<_h_\> <_w_<sub>0</sub>> <_&sigma;_<sub>8</sub>> \<_z_\>
+ee <_&omega;_<sub>b</sub>> <_&omega;_<sub>m</sub>> <_n_<sub>s</sub>> \<_h_\> <_w_<sub>0</sub>> <_&sigma;_<sub>8</sub>> \<_z_<sub>1</sub>\> [\<_z_<sub>2</sub>\> \<_z_<sub>3</sub>\> ...]
 
 Here we assume that the executable `ee` is located in a directory in your `$PATH`. Notice that you can pass more than one redshift: The executable `ee` accepts an arbitrary number of arguments (at least seven = six comsological parameters + one redshift) where all input parameters at position 7 and higher are considered as redshifts. The first column of the produced output corresponds to the k-mode values at which the boost factor(s) (given in the second and potentially following columns) is measured. To store this reult in a file, just use output redirection, i.e. append " > BoostFile.dat" to the command above.
 

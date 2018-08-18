@@ -116,7 +116,7 @@ would compute four boost factors at redshifts _z_=0.0, 1.0, 2.0 and 3.0. By defa
 ```
  If you want to store the results in a file, please use output redirection to do so, i.e. for instance
 ```bash
-   ee 0.0219961 0.1431991 0.96 0.67 -1.0 0.83 0.0 1.0 2.0 3.0> boost_z0.0.dat
+   ee 0.0219961 0.1431991 0.96 0.67 -1.0 0.83 0.0 1.0 2.0 3.0 > boost_z0.0.dat
 ```
 Notice that everything above and including the line `# ===============================` is printed to stderr such that only the resulting data is redirected to the file `boost_z0.0.dat`.
 

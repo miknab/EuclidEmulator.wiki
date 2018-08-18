@@ -121,13 +121,13 @@ An executable called "ee" will be created. To run the executable type
 
 ee <_&omega;_<sub>b</sub>> <_&omega;_<sub>m</sub>> <_n_<sub>s</sub>> \<_h_\> <_w_<sub>0</sub>> <_&sigma;_<sub>8</sub>> \<_z_\>
 
-Here we assume that the executable `ee` is located in a directory in your `$PATH`. The first column of the produced output corresponds to the k-mode values at which the boost factor (given in the second column) is measured. To store this reult in a file, just use output redirection, i.e. append " > BoostFile.dat" to the command above.
+Here we assume that the executable `ee` is located in a directory in your `$PATH`. Notice that you can pass more than one redshift: The executable `ee` accepts an arbitrary number of arguments (at least seven = six comsological parameters + one redshift) where all input parameters at position 7 and higher are considered as redshifts. The first column of the produced output corresponds to the k-mode values at which the boost factor(s) (given in the second and potentially following columns) is measured. To store this reult in a file, just use output redirection, i.e. append " > BoostFile.dat" to the command above.
 
 #### Example
-Here we give an example for the usage of the CLI using the Euclid reference cosmology at redshift _z_=0.5:
+Here we give an example for the usage of the CLI using the Euclid reference cosmology at redshifts _z_<sub>1</sub>=0.5 and _z_<sub>2</sub>=1.2:
 
 ```bash
-   ee 0.0219961 0.1431991 0.96 0.67 -1.0 0.83 0.5 > myResult.dat
+   ee 0.0219961 0.1431991 0.96 0.67 -1.0 0.83 0.5 1.2 > myResult.dat
 ```
 The result is stored in a file called `myResult.dat`.
 

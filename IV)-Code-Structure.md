@@ -87,10 +87,39 @@ would compute the boost factor at redshift _z_=0.0 only while
 ```bash
    ee 0.0219961 0.1431991 0.96 0.67 -1.0 0.83 0.0 1.0 2.0 3.0
 ```
-would compute four boost factors at redshifts _z_=0.0, 1.0, 2.0 and 3.0. By default, `ee` prints the results to standard output. If you want to store the results in a file, please use output redirection to do so, i.e. for instance
+would compute four boost factors at redshifts _z_=0.0, 1.0, 2.0 and 3.0. By default, `ee` prints the results to standard output and in this example looks as follows (we just print to first few lines):
+
 ```bash
-   ee 0.0219961 0.1431991 0.96 0.67 -1.0 0.83 0.0 > boost_z0.0.dat
+   # EuclidEmulator Version 1.1 Copyright (C) 2018 Mischa Knabenhans & Joachim Stadel
+   # This program comes with ABSOLUTELY NO WARRANTY; for details type `show w'.
+   # This is free software, and you are welcome to redistribute it
+   # under certain conditions; type `show c' for details.
+   #
+   # Cosmology:
+   #	dOmega0: 0.31900000
+   #	dOmegaRad: 0.00009320
+   #	dOmegaDE: 0.68090680
+
+   # Computed 1 of 4 boost factors.
+   # Computed 2 of 4 boost factors.
+   # Computed 3 of 4 boost factors.
+   # Computed 4 of 4 boost factors.
+   # ===============================
+   #k		z=0.0000	z=1.0000	z=2.0000	z=3.0000
+   #
+   0.006872	0.999476	0.999866	0.999962	0.999992
+   0.011990	0.997057	0.998941	0.999538	0.999784
+   0.017098	0.994555	0.998038	0.999095	0.999490
+   0.022180	0.991291	0.996413	0.998041	0.998703
+   0.027419	0.989696	0.995741	0.997654	0.998447
+   0.032346	0.987888	0.995588	0.998008	0.998914
 ```
+ If you want to store the results in a file, please use output redirection to do so, i.e. for instance
+```bash
+   ee 0.0219961 0.1431991 0.96 0.67 -1.0 0.83 0.0 1.0 2.0 3.0> boost_z0.0.dat
+```
+Notice that everything above and including the line `# ===============================` is printed to stderr such that only the resulting data is redirected to the file `boost_z0.0.dat`.
+
 ## wrapper: the python wrapper
 ### Shared object library
 ### The e2py python package

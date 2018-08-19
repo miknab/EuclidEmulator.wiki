@@ -99,7 +99,6 @@ would compute four boost factors at redshifts _z_=0.0, 1.0, 2.0 and 3.0. By defa
    # 	 k has units h/Mpc
    # 	 B is dimensionless
    #
-   #
    # Cosmology:
    #	dOmega0: 0.31900000
    #	dOmegaRad: 0.00009320

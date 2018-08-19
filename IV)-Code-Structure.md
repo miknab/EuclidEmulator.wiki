@@ -95,6 +95,11 @@ would compute four boost factors at redshifts _z_=0.0, 1.0, 2.0 and 3.0. By defa
    # This is free software, and you are welcome to redistribute it
    # under certain conditions; type `show c' for details.
    #
+   # Units:
+   # 	 k has units h/Mpc
+   # 	 B is dimensionless
+   #
+   #
    # Cosmology:
    #	dOmega0: 0.31900000
    #	dOmegaRad: 0.00009320
@@ -104,8 +109,10 @@ would compute four boost factors at redshifts _z_=0.0, 1.0, 2.0 and 3.0. By defa
    # Computed 2 of 4 boost factors.
    # Computed 3 of 4 boost factors.
    # Computed 4 of 4 boost factors.
+   #
    # ===============================
-   #k		z=0.0000	z=1.0000	z=2.0000	z=3.0000
+   #
+   #k		B(z=0.000)	B(z=1.000)	B(z=2.000)	B(z=3.000)
    #
    0.006872	0.999476	0.999866	0.999962	0.999992
    0.011990	0.997057	0.998941	0.999538	0.999784
@@ -113,6 +120,8 @@ would compute four boost factors at redshifts _z_=0.0, 1.0, 2.0 and 3.0. By defa
    0.022180	0.991291	0.996413	0.998041	0.998703
    0.027419	0.989696	0.995741	0.997654	0.998447
    0.032346	0.987888	0.995588	0.998008	0.998914
+   0.037381	0.986229	0.994453	0.997135	0.998256
+   0.042447	0.984578	0.994398	0.997508	0.998717
 ```
  If you want to store the results in a file, please use output redirection to do so, i.e. for instance
 ```bash

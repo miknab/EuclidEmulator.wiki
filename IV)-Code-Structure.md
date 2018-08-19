@@ -104,7 +104,7 @@ would compute four boost factors at redshifts _z_=0.0, 1.0, 2.0 and 3.0. By defa
    #	dOmega0: 0.31900000
    #	dOmegaRad: 0.00009320
    #	dOmegaDE: 0.68090680
-
+   #
    # Computed 1 of 4 boost factors.
    # Computed 2 of 4 boost factors.
    # Computed 3 of 4 boost factors.

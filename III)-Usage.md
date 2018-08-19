@@ -92,6 +92,8 @@ Each of these three functions can be accessed in EuclidEmulator. Assuming a cosm
 
 `Pnl` is again a dictionary of the format `{'Pnonlin': ..., 'Plin': ..., 'B': ..., 'k': ...}` . Notice that the function `get_pnonlin` also allows for the redshift variable `z` to be of type list or numpy.ndarrays. In this case the resulting `Pnl` is a nested dictionary where each of the fields `Pnonlin`, `Plin` and `B` is a dictionary itself with the labels `z1`, `z2`, `z3`,... referring to the individual redshifts specified in the redshift variable.
 
+**Units:** The units of both `Plin`and `Pnonlin` are given in (Mpc/_h_)<sup>3</sup>, the boost factor `B` is dimensionless and the wave numbers are given in units of _h_/Mpc.
+
 The `get_boost` function is called in exactly the same way
 
 ```python

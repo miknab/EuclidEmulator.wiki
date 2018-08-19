@@ -21,6 +21,9 @@ The redshift has to be 0.0 <= _z_ <= 5.0.
 
 Input values outside this range will produce an error. Notice that these parameter ranges do *not* define the same parameter space as the one used to construct the emulator (reported in Knabenhans et al. 2018) but a smaller one. The reason for this is that emulation near the boundaries of the construction parameter space might not lead to accurate results.
 
+### Units
+The units of both `Plin`and `Pnonlin` are given in (Mpc/_h_)<sup>3</sup>, the boost factor `B` is dimensionless and the wave numbers _k_ are given in units of _h_/Mpc.
+
 ## Python wrapper _e2py_
 For the description of how to use the python package _e2py_ we assume that you followed the [installation instruction for EuclidEmulator](https://github.com/miknab/EuclidEmulator/wiki/II)-From-download-to-installation). You can now use _e2py_ and its functionality in a python interpreter or a jupyter notebook.
 
@@ -91,8 +94,6 @@ Each of these three functions can be accessed in EuclidEmulator. Assuming a cosm
 ```
 
 `Pnl` is again a dictionary of the format `{'Pnonlin': ..., 'Plin': ..., 'B': ..., 'k': ...}` . Notice that the function `get_pnonlin` also allows for the redshift variable `z` to be of type list or numpy.ndarrays. In this case the resulting `Pnl` is a nested dictionary where each of the fields `Pnonlin`, `Plin` and `B` is a dictionary itself with the labels `z1`, `z2`, `z3`,... referring to the individual redshifts specified in the redshift variable.
-
-**Units:** The units of both `Plin`and `Pnonlin` are given in (Mpc/_h_)<sup>3</sup>, the boost factor `B` is dimensionless and the wave numbers are given in units of _h_/Mpc.
 
 The `get_boost` function is called in exactly the same way
 

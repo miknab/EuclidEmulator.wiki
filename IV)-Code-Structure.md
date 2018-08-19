@@ -128,7 +128,11 @@ would compute four boost factors at redshifts _z_=0.0, 1.0, 2.0 and 3.0. By defa
 Notice that everything above and including the line `# ===============================` is printed to stderr such that only the resulting data is redirected to the file `boost_z0.0.dat`.
 
 ## wrapper: the python wrapper
-### Shared object library
+Next, the components of the python wrapper _e2py_ shall be described in great detail. It shall be emphasized once more that we highly encourage all users to use this wrapper in order to take advantage of many utilities that the CLI does not provide.
+
+### The Cython layer in `EuclidEmulator_BackEnd.pyx`
+First it shall be made clear that also the python wrapper _e2py_ uses the C library libeuc in order to compute the boost factors. The interface between python and C is written in the hybrid language Cython and is found in the file `EuclidEmulator_BackEnd.pyx`. The main purpose of this Cython code is to transform back and forth between python an C data structures and types.
+
 ### The e2py python package
 
 

@@ -159,30 +159,22 @@ Most private scripts are "hidden" inside the module `_internal` with the single 
 
 In this subsection, we will go explain the two public python scripts in depth.
 
-### 
-#OLD
-### Main emulator code
-The emulator source code consists of four files:
+#### `ee_input.py`
+This module contains the following set of functions:
 
-`ee.dat` (!!! NEVER EVER CHANGE THIS FILE !!!)<br/>
-`EuclidEmulator.c`<br/>
-`cosmo.c`<br/>
-`cosmo.h`<br/>
+* check_param_range: checks if a set of cosmological parameters obey the parameter ranges expected by EuclidEmulator.
+* read_parfile: reads in a parameter file and constructs python dictionaries from its content
+* emu_to_class: converts EuclidEmulator-formatted parameters into Class-formatted parameters
+* class_to_emu: converts Class-formatted parameters into EuclidEmulator-formatted parameters
 
-In `ee.dat`, all the building blocks of the emulator are stored. This file
-forms the core of the emulator code. The numbers in ee.dat are the results
-of the study described in Knabenhans et al. (2018). It includes the mean
-boost factor, the principal components, the normalized Legendre polynomials
-and the corresponding coefficients. MODIFYING THIS FILE WILL RESULT IN WRONG
-EMULATION RESULTS.
 
-The code in `EuclidEmulator.c` is just the front end that reads in, assembles and evaluates
-the functions and coefficients stored in ee.dat. From this file, the executable
-"ee" is built via the Makefile.
+#### `ee_observables.py`
+This module contains the following set of functions:
 
-The code stored in `cosmo.c` and `cosmo.h, respectively, is used for the inter-
-polation in redshift space (in order to allow the user to ask for any real-
-valued redshift z <= 5).
+* get_boost: calls the emulator core (via the cython layer) to compute the boost factor
+* get_plin: calls Class to compute the linear power spectrum
+* get_pnonlin: combines linear power spectra and boost factor into a non-linear power spectrum
+* sgaldist: computes a source galaxy distribution (used for weak lensing studies)
 
 ### Auxiliary scripts and files
 In addition, the following files are in the EuclidEmulator repository:

@@ -138,7 +138,11 @@ The most important function in `EuclidEmulator_BackEnd.pyx` is `emu_boost` with 
 ```python
    def emu_boost(cosmo_par_array, redshift_array)
 ```
-This means, it takes a list or a numpy array with the cosmological parameters as a first and a list or a numpy array with a number of redshift values as a second argument. The function converts these iterables into cython memory views. Moreover, in this function a the data containers for the output data described in the section
+This means, it takes a list or a numpy array with the cosmological parameters as a first and a list or a numpy array with a number of redshift values as a second argument. The function converts these iterables into cython memory views. Moreover, in this function a the data containers for the output data described in the section about [EuclidEmulator.c](https://github.com/miknab/EuclidEmulator/wiki/IV)-Code-Structure#euclidemulatorc) are defined. 
+
+**Remark:** While the chosen implementation with pointers to pointers for output variables might look a bit cumbersome at first sight, we chose this approach because it allows for ignorance of the size of the output data of the function `EucEmu` in `EuclidEmulator.c`. The length of the _k_ vector and the boost vector is hard coded in the binary file `ee.dat` which is only read in inside `EucEmu`. The chosen strategy hence allows to update `ee.dat` without having to rewrite the code.
+
+In a next step. the cython program calls the `EucEmu` function described above. The output data containers with the _k_ vectors and the boost values are converted again into cython memory views and put into a class `Py_EE_class` which takes care of both, conversion to python-understandable data types and proper freeing of memory. 
 ### The e2py python package
 
 

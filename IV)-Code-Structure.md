@@ -175,6 +175,54 @@ This module contains the following set of functions:
 
 **`check_param_range`:**
 
+_Signature:_
+
+```python
+   check_param_range(par_dict, csm_index=0):
+```
+where `par_dict` is a python dictionary containing the cosmological parameters as required by EuclidEmulator.
+
+_Description_:
+This function checks if all parameters in the cosmology dictionary 'par_dict' passed to this function obey the limits set by the emulator.
+
+_Effect_:
+If all parameter ranges are obeyed, this function has no effect. Otherwise, a `ValueError` is risen.
+
+_Example_: 
+
+```python
+   MyCosmo = {'om_b': 0.0219961, 'om_m': 0.1431991, 'n_s': 0.96, 'h': 0.67, 'w_0': -1.0, 'sigma_8': 0.83}
+   check_param_range(MyCosmo)
+```
+
+This does not produce any output, as all parameters are inside the bounds. On the other hand
+
+```python
+   MyCosmo2 = {'om_b': 0.0, 'om_m': 0.1431991, 'n_s': 0.96, 'h': 0.67, 'w_0': -1.0, 'sigma_8': 0.83}
+   check_param_range(MyCosmo2)
+```
+
+leads to the output
+
+```python
+   check_param_range(MyCosmo)
+   ---------------------------------------------------------------------------
+   ValueError                                Traceback (most recent call last)
+   <ipython-input-6-0520b696ca33> in <module>()
+   ----> 1 e2py.check_param_range(MyCosmo)
+
+   /anaconda2/lib/python2.7/site-packages/e2py/ee_input.pyc in check_param_range(par_dict, csm_index)
+     63                           om_b is set to %f, but should be in the interval \
+     64                           [0.0217, 0.0233]."
+---> 65                          %(csm_index, par_dict['om_b']))
+     66 
+     67     if om_m_not_in_range:
+
+     ValueError: Parameter range violation in cosmology 0: 
+     om_b is set to 0.000000, but should be in the interval      
+     [0.0217, 0.0233].
+```
+
 **`read_parfile`:**
 
 **`emu_to_class` and `class_to_emu`:**

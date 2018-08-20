@@ -212,6 +212,64 @@ leads to the output
 
 **`read_parfile`:**
 
+_Signature_:
+```python
+   read_parfile(filename, sep=',')
+```
+
+where, as described in [Usage - Definition of a cosmology](https://github.com/miknab/EuclidEmulator/wiki/III)-Usage#definition-of-a-cosmology), `filename` is a parameter file. 
+
+_Description_:
+
+This function reads in parameter files containing cosmological parameters. By default, this function assumes that the cosmological parameters in the parameter file are comma-separated. This behaviour can be modified by explicitly giving a separator.
+
+_Effect_:
+
+This function returns a python dictionary or a list of python dictionaries, respectively. Each dictionary corresponds to a line in the parameter file.
+
+_Example_:
+
+Assume there is a parameter file called `TestParFile.csv` with the following content
+
+```bash
+   om_b       om_m       n_s    h         w_0   sigma_8
+   0.0219961  0.1431991  0.96   0.67    -1.00      0.83
+   0.02312    0.1501     0.956  0.72    -0.89      0.81
+   0.02173    0.1399     0.968  0.71    -0.95      0.80
+```
+
+Notice that the separator is given by a varying number of whitespaces. So, we read in this file as follows
+
+```python
+   Cosmologies = read_parfile(`TestParFile.csv`, sep='\s+')
+```
+
+where as a separator we pass a regular expression matching any number of white spaces (at least one). The result is given by:
+
+```python
+Cosmologies
+Out[10]: 
+   [{'h': 0.67000000000000004,
+     'n_s': 0.95999999999999996,
+     'om_b': 0.021996099999999998,
+     'om_m': 0.1431991,
+     'sigma_8': 0.82999999999999996,
+     'w_0': -1.0},
+    {'h': 0.71999999999999997,
+     'n_s': 0.95599999999999996,
+     'om_b': 0.023119999999999998,
+     'om_m': 0.15010000000000001,
+     'sigma_8': 0.81000000000000005,
+     'w_0': -0.89000000000000001},
+    {'h': 0.70999999999999996,
+     'n_s': 0.96799999999999997,
+     'om_b': 0.021730000000000003,
+     'om_m': 0.1399,
+     'sigma_8': 0.80000000000000004,
+     'w_0': -0.94999999999999996}]
+
+```
+
 **`emu_to_class` and `class_to_emu`:**
 
 #### `ee_observables.py`

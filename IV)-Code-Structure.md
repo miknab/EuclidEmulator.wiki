@@ -162,19 +162,24 @@ In this subsection, we will go explain the two public python scripts in depth.
 #### `ee_input.py`
 This module contains the following set of functions:
 
-* check_param_range: checks if a set of cosmological parameters obey the parameter ranges expected by EuclidEmulator.
-* read_parfile: reads in a parameter file and constructs python dictionaries from its content
-* emu_to_class: converts EuclidEmulator-formatted parameters into Class-formatted parameters
-* class_to_emu: converts Class-formatted parameters into EuclidEmulator-formatted parameters
+* `check_param_range`: checks if a set of cosmological parameters obey the parameter ranges expected by EuclidEmulator.
+* `read_parfile`: reads in a parameter file and constructs python dictionaries from its content
+* `emu_to_class`: converts EuclidEmulator-formatted parameters into Class-formatted parameters
+* `class_to_emu`: converts Class-formatted parameters into EuclidEmulator-formatted parameters
 
+**`check_param_range`:**
+
+**`read_parfile`:**
+
+**`emu_to_class` and `class_to_emu`:**
 
 #### `ee_observables.py`
 This module contains the following set of functions:
 
-* get_boost: calls the emulator core (via the cython layer) to compute the boost factor
-* get_plin: calls Class to compute the linear power spectrum
-* get_pnonlin: combines linear power spectra and boost factor into a non-linear power spectrum
-* sgaldist: computes a source galaxy distribution (used for weak lensing studies)
+* `get_boost`: calls the emulator core (via the cython layer) to compute the boost factor
+* `get_plin`: calls Class to compute the linear power spectrum
+* `get_pnonlin`: combines linear power spectra and boost factor into a non-linear power spectrum
+* `sgaldist`: computes a source galaxy distribution (used for weak lensing studies)
 
 ### Auxiliary scripts and files
 In addition, the following files are in the EuclidEmulator repository:

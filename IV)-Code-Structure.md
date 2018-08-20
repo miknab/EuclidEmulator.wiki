@@ -174,13 +174,12 @@ This module contains the following set of functions:
 * `class_to_emu`: converts Class-formatted parameters into EuclidEmulator-formatted parameters
 
 ------
- **`check_param_range`:**
-
-| _Signature_   | check_param_range(par_dict, csm_index=0) |
-| --------------| ---------------------------------------- | 
-| _Input_       | par_dict is a dictionary containing cosmological parameters as expected by EuclidEmulator |
-| _Description_ | This function checks if all parameters in the dictionary 'par_dict' passed to this function obey the limits set by the emulator.|
-| _Effect_      | If all parameter ranges are obeyed, this function has no effect. Otherwise, a `ValueError` is risen. |
+| **`check_param_range`:** | x |
+| ------------- | ---------------------------------------- |
+| Signature | check_param_range(par_dict, csm_index=0) |
+| Input | par_dict is a dictionary containing cosmological parameters as expected by EuclidEmulator |
+| Description | This function checks if all parameters in the dictionary 'par_dict' passed to this function obey the limits set by the emulator.|
+| Effect | If all parameter ranges are obeyed, this function has no effect. Otherwise, a `ValueError` is risen. |
 
 _Example_: 
 

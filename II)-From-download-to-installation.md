@@ -1,7 +1,8 @@
 ## Prerequesites
 The EuclidEmulator is so far written to work on Linux and MacOS. It has been tested with the following operating systems 
 
-* Scientific Linux release 6.9
+* Scientific Linux release 6.9 (on [zBox4 supercomputer](https://www.ics.uzh.ch/~stadel/doku.php?id=zbox:zbox4))
+* SUSE Linux release 12.2 (on [PizDaint supercomputer](https://www.cscs.ch/computers/piz-daint/))
 * Linux openSUSE LEAP 15.0
 * macOS Sierra (10.12.6) 
 * macOS High Sierra (10.13.6)

@@ -133,6 +133,12 @@ Next, the components of the python wrapper _e2py_ shall be described in great de
 ### The Cython layer in `EuclidEmulator_BackEnd.pyx`
 First it shall be made clear that also the python wrapper _e2py_ uses the C library libeuc in order to compute the boost factors. The interface between python and C is written in the hybrid language Cython and is found in the file `EuclidEmulator_BackEnd.pyx`. The main purpose of this Cython code is to transform back and forth between python an C data structures and types.
 
+The most important function in `EuclidEmulator_BackEnd.pyx` is `emu_boost` with the signature
+
+```python
+   def emu_boost(cosmo_par_array, redshift_array)
+```
+This means, it takes a list or a numpy array with the cosmological parameters as a first and a list or a numpy array with a number of redshift values as a second argument. The function converts these iterables into cython memory views. Moreover, in this function a the data containers for the output data described in the section
 ### The e2py python package
 
 

@@ -157,7 +157,13 @@ The python scripts of _e2py_ can be categorized into two groups: the scripts con
 
 Most private scripts are "hidden" inside the module `_internal` with the single exception of `_ee_lens.py` which does contain functionalities that shall be used by users in the future but that are not ready yet.
 
-In this subsection, we will go explain the two public python scripts in depth.
+In this subsection, we will go explain the two public python scripts in depth both of which are imported upon execution of
+
+```python
+   import e2py
+```
+
+As a result, all functions defined in either one of these two python scripts are available as functions of _e2py_, for instance it is possible to compute the boost via `e2py.get_boost` and it is not necessary to call `e2py.ee_observables.get_boost`.
 
 #### `ee_input.py`
 This module contains the following set of functions:

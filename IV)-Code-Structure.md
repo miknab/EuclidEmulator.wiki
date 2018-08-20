@@ -174,7 +174,7 @@ This module contains the following set of functions:
 * `class_to_emu`: converts Class-formatted parameters into EuclidEmulator-formatted parameters
 
 ------
-| **`check_param_range`:** | x |
+| **check_param_range** | <i></i> |
 | ------------- | ---------------------------------------- |
 | Signature | check_param_range(par_dict, csm_index=0) |
 | Input | par_dict is a dictionary containing cosmological parameters as expected by EuclidEmulator |
@@ -204,22 +204,12 @@ leads to the output
 ```
 ======
 
-**`read_parfile`:**
-
-_Signature_:
-```python
-   read_parfile(filename, sep=',')
-```
-
-where, as described in [Usage - Definition of a cosmology](https://github.com/miknab/EuclidEmulator/wiki/III)-Usage#definition-of-a-cosmology), `filename` is a parameter file. 
-
-_Description_:
-
-This function reads in parameter files containing cosmological parameters. By default, this function assumes that the cosmological parameters in the parameter file are comma-separated. This behaviour can be modified by explicitly giving a separator.
-
-_Effect_:
-
-This function returns a python dictionary or a list of python dictionaries, respectively. Each dictionary corresponds to a line in the parameter file.
+| read_parfile | <i></i> |
+| ------------- | ---------------------------------------- |
+| Signature | read_parfile(filename, sep=',') |
+| Input | `filename` is a parameter file, `sep` is the separator |
+| Description | This function reads in parameter files containing cosmological parameters. By default, this function assumes that the cosmological parameters in the parameter file are comma-separated. This behaviour can be modified by explicitly giving a separator. |
+| Effect | This function returns a python dictionary or a list of python dictionaries, respectively. Each dictionary corresponds to a line in the parameter file. |
 
 _Example_:
 

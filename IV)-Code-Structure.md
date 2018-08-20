@@ -143,9 +143,23 @@ This means, it takes a list or a numpy array with the cosmological parameters as
 **Remark:** While the chosen implementation with pointers to pointers for output variables might look a bit cumbersome at first sight, we chose this approach because it allows for ignorance of the size of the output data of the function `EucEmu` in `EuclidEmulator.c`. The length of the _k_ vector and the boost vector is hard coded in the binary file `ee.dat` which is only read in inside `EucEmu`. The chosen strategy hence allows to update `ee.dat` without having to rewrite the code.
 
 In a next step. the cython program calls the `EucEmu` function described above. The output data containers with the _k_ vectors and the boost values are converted again into cython memory views and put into a class `Py_EE_class` which takes care of both, conversion to python-understandable data types and proper freeing of memory. 
+
+Compilation of `EuclidEmulator_BackEnd.pyx` results in a shared object file called `EuclidEmulator_BackEnd.so` is moved to the libraries related to your python interpreter. This shared object is the actual callable wrapper that is used at the heart of the python package _e2py_ described below. 
+
 ### The e2py python package
+With the _e2py_ package we pursue two goals:
+* simplifying work flows related to EuclidEmulator
+* adding utilities to the core functionality of EuclidEmulator
 
+The python scripts of _e2py_ can be categorized into two groups: the scripts containing functions the users should interact with (let's call them _public_) and scripts that contain functions that shall only be used by other functions and hence are not written for direct access by users (let's call them _private_). 
 
+**Notice:** We follow the common python standard by giving all "private" python scripts a name starting with a underscore (_).  
+
+Most private scripts are "hidden" inside the module `_internal` with the single exception of `_ee_lens.py` which does contain functionalities that shall be used by users in the future but that are not ready yet.
+
+In this subsection, we will go explain the two public python scripts in depth.
+
+### 
 #OLD
 ### Main emulator code
 The emulator source code consists of four files:

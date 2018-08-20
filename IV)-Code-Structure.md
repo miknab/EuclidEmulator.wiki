@@ -205,22 +205,9 @@ This does not produce any output, as all parameters are inside the bounds. On th
 leads to the output
 
 ```python
-   check_param_range(MyCosmo)
-   ---------------------------------------------------------------------------
-   ValueError                                Traceback (most recent call last)
-   <ipython-input-6-0520b696ca33> in <module>()
-   ----> 1 e2py.check_param_range(MyCosmo)
-
-   /anaconda2/lib/python2.7/site-packages/e2py/ee_input.pyc in check_param_range(par_dict, csm_index)
-     63                           om_b is set to %f, but should be in the interval \
-     64                           [0.0217, 0.0233]."
----> 65                          %(csm_index, par_dict['om_b']))
-     66 
-     67     if om_m_not_in_range:
-
-     ValueError: Parameter range violation in cosmology 0: 
-     om_b is set to 0.000000, but should be in the interval      
-     [0.0217, 0.0233].
+   ValueError: Parameter range violation in cosmology 0: 
+   om_b is set to 0.000000, but should be in the interval      
+   [0.0217, 0.0233].
 ```
 
 **`read_parfile`:**

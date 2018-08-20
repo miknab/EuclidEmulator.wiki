@@ -172,7 +172,7 @@ This module contains the following set of functions:
 * `read_parfile`: reads in a parameter file and constructs python dictionaries from its content
 * `emu_to_class`: converts EuclidEmulator-formatted parameters into Class-formatted parameters
 * `class_to_emu`: converts Class-formatted parameters into EuclidEmulator-formatted parameters
-
+===
 **`check_param_range`:**
 
 _Signature:_
@@ -209,7 +209,7 @@ leads to the output
    om_b is set to 0.000000, but should be in the interval      
    [0.0217, 0.0233].
 ```
-
+===
 **`read_parfile`:**
 
 _Signature_:

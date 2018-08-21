@@ -3,7 +3,7 @@ This user manual should provide a more in-depth explanation of how to use Euclid
 ## General
 EuclidEmulator is meant to be easy to use and to provide certain flexibility. Hence both, a python package and a command line interface are provided as the first one is very convenient to use while the CLI might be easier to include into bigger pipelines. Another reason to use the CLI could be that you prefer to work with CAMB instead of CLASS (the _e2py_ package sofar only supports CLASS).
 
-Below it described in detail how to work with each of these tools.
+Below it is described in detail how to work with each of these tools.
 
 The underlying model used to construct this emulator is the six parameter model consisting of the dark energy equation of state parameter _w_<sub>0</sub> and the five standard &Lambda;CDM parameters being the baryonic energy density _&Omega;_<sub>b</sub>_h_<sup>2</sup>=_&omega;_<sub>b</sub>, the total matter energy density _&Omega;_<sub>m</sub>_h_<sup>2</sup>=_&omega;_<sub>m</sub>, the spectral index _n_<sub>s</sub>, the Hubble parameter _h_ and the variance of the density fluctuation field _&sigma;_<sub>8</sub> which for the power spectrum is a normalization constant.
 
@@ -32,7 +32,7 @@ Start by importing the _e2py_ package as usual:
 ```bash
    import e2py
 ```
-Notice that this should work irrespective of your current working directory. In ipython, a jupyter notebook or most python IDEs you can now e.g. type `e2py.` and hit tab. The submodules and available will be listed. You can get more detailed information about each item in the usual why of typing its name in the python prompt and append a question mark (?). For example
+Notice that this should work irrespective of your current working directory. In ipython, a jupyter notebook or most python IDEs you can now e.g. type `e2py.` and hit tab. The submodules and available functions will be listed. You can get more detailed information about each item in the usual way of typing its name in the python prompt and append a question mark (?). For example
 
 ```python
    e2py.get_boost?

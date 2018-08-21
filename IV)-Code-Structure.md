@@ -269,6 +269,7 @@ where as a separator we pass a regular expression matching any number of white s
 | Output type | type(output)=dict  |
 
 _Example_:
+
 Define a cosmology, pass it to `emu_to_class` and obtain a class-formatted dictionary with cosmological parameters:
 
 ```python
@@ -297,6 +298,7 @@ This is the resulting output:
 | Output type | type(output)=dict |
 
 _Example_:
+
 Define a cosmology in CLASS-format, pass it to the function `class_to_emu` and obtain a EuclidEmulator-formatted python dictionary with cosmological parameters:
 
 ```python
@@ -332,6 +334,7 @@ This module contains the following set of functions:
 | Output type | type(output)=dict |
 
 _Example 1_:
+
 Let's first have a look how the boost factor for a given cosmology is computed at one single redshift:
 ```python
    import e2py
@@ -348,6 +351,7 @@ The output is:
 ```
 
 _Example 2_:
+
 Now we'll show how the boost factor for a given cosmology is computed at several different redshifts with only one call of `get_boost`:
 ```python
    import e2py
@@ -391,6 +395,7 @@ The result is now a nested python dictionary. While the value for the key 'k' is
 | Output type | type(output)=dict |
 
 _Example 1_:
+
 Let's first have a look how the linear power spectrum for a given cosmology is computed at one single redshift:
 ```python
    import e2py
@@ -409,6 +414,7 @@ The output looks like:
 ```
 
 _Example 2_:
+
 Again, we'll show how the output changes if multiple redshift values are passed to the function `get_plin`:
 ```python
    import e2py
@@ -449,6 +455,7 @@ The result is now again a nested python dictionary. While the value for the key 
 | Output type | type(output)=dict |
 
 _Example 1_:
+
 Let's first have a look once more how the linear power spectrum for a given cosmology is computed at one single redshift:
 ```python
    import e2py
@@ -469,6 +476,7 @@ The output looks like:
 ```
 
 _Example 2_:
+
 Again, we'll show how the output changes if multiple redshift values are passed to the function `get_plin`:
 ```python
    import e2py
@@ -529,7 +537,8 @@ The result is now again a nested python dictionary. While the value for the key 
 | Output | This function returns an object that is similar to a function object in the sense that it takes arguments. To be precise, the returned object takes a numpy.ndarray of redshifts as arguments and computes the corresponding source galaxy distribution in redshift based on the passed parameters.  |
 | Output types | type(output)=e2py._internal._ee_aux.Function (EuclidEmulator internal type) |
 
-_Example_
+_Example_:
+
 This example shows how one obtains a full source galaxy distribution data set for three non-default parameters:
 
 ```python

@@ -559,9 +559,11 @@ The return value `nvec` is now a numpy.array:
    Out[7]: array([0.00000000e+00, 1.59586335e-05, 6.83806371e-05, ...,
                   1.53668354e-06, 1.51799344e-06, 1.49952539e-06])
 ```
-   
 
-### Auxiliary scripts and files
+## ClassPatch 
+Inside this subdirectory you find a file `ClassPatch.README.txt` that gives some hints on how to install _classee_, the python wrapper of that version of the CLASS code that is patches such that it can be used by EuclidEmulator. This directory may be used as a download directory for the ClassPatch code (see: https://github.com/miknab/ClassPatch). The thought behind this is that this patch is tailored to be used by EuclidEmulator so it makes sense to keep these two codes at the same place. But of course, this is not mandatory at all and you can download, build and install ClassPatch wherever you want on your system. As long as you follow the installation instruction of the ClassPatch code, it should always work (please report if it does not).
+
+## examples
 In addition, the following files are in the EuclidEmulator repository:
 
 `EuclidRef_Class.ini`<br/>

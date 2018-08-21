@@ -378,7 +378,7 @@ The output is:
      'k': array([0.00687215, 0.01199   , 0.0170982 , ..., 5.51663   , 5.52166   ,
             5.52669   ])}
 ```
-The result is now a nested python dictionary. While the value for the key 'k' is always a single np.ndarray, the value for the key 'B' is now a dictionary itself with keys `z0`,`z1`,`z2`, etc. where 'z0' refers to the first, 'z1' to the second redshift etc. in the array `zvec`.
+The result is now a nested python dictionary. While the value for the key 'k' is always a single np.ndarray, the value for the key 'B' is now a dictionary itself with keys `z0`,`z1`,`z2`, etc. where `z0` refers to the first, 'z1' to the second redshift etc. in the array `zvec`.
 
 ----
 | **`get_plin`** | <i></i> |
@@ -436,7 +436,87 @@ The output is:
             9.96550358, 10.        ])}
   
 ```
-The result is now again a nested python dictionary. While the value for the key 'k' is always a single np.ndarray, the value for the key 'P_lin' is now a dictionary itself with keys `z0`,`z1`,`z2`, etc. where 'z0' refers to the first, 'z1' to the second redshift etc. in the array `zvec`.
+The result is now again a nested python dictionary. While the value for the key 'k' is always a single np.ndarray, the value for the key 'P_lin' is now a dictionary itself with keys `z0`,`z1`,`z2`, etc. where `z0` refers to the first, 'z1' to the second redshift etc. in the array `zvec`.
+
+----
+| **`get_pnonlin`** | <i></i> |
+| ------------------ |-------  |
+| Signature | get_pnonlin(emu_pars_dict, redshifts) |
+| Description | This function passes the input parameters on to `get_boost` from where a boost factor and the corresponding vector of _k_ values is obtained. The cosmological parameters, the redshifts and now also the _k_ vector are passed to `get_plin` where a linear power spectrum is computed. The resulting linear power spectrum is multiplied with the boost factor resulting in a fully non-linear power spectrum <br/> ***IMPORTANT:*** This function relies on an installation of classee (or at least classy) because it calls `get_plin`. If none of these CLASS python wrappers is installed, this function does not work. If you only have the official classy installed, there are many cases were this function will fail (e.g. if `kvec` contains more than 31 elements). Classee is the wrapper of a patched version of CLASS that allows for instance also for longer `kvec`.|
+| Input | `emu_pars_dict` contains the cosmology and `redshifts` the redshifts at which the boost shall be computed. They keys expected in `emu_pars_dict` are:<br/> 'om_b' (lowercase baryon density parameter),<br/> 'om_m' (lowercase total matter density parameter),<br/> 'n_s' (spectral index),<br/> 'h' (dimensionless Hubble parameter),<br/> 'w_0' (dark energy equation of state parameter),<br/> 'sigma_8' (overdensity fluctuation variance)<br/><br/> `redshifts` the redshifts at which the linear power spectrum shall be computed. |
+| Input type | type(emu_pars_dict)=dict<br/> type(redshifts)=int, float, list or numpy.ndarray |
+| Output | a python dictionary with keys 'k', 'B', 'P_lin` and 'P_nonlin' is returned. |
+| Output type | type(output)=dict |
+
+_Example 1_:
+Let's first have a look once more how the linear power spectrum for a given cosmology is computed at one single redshift:
+```python
+   import e2py
+
+   MyCosmo = {'om_b': 0.0219961, 'om_m': 0.1431991, 'n_s': 0.96, 'h': 0.67, 'w_0': -1.0, 'sigma_8': 0.83}
+   e2py.get_pnonlin(MyCosmo,kvec,0.5)
+```
+The output looks like:
+```python
+   {'B': array([ 0.9997385 ,  0.99826641,  0.99680089, ..., 22.8561094 ,
+           22.85609302, 22.85952702]),
+    'P_lin': array([1.08142879e+04, 1.39034360e+04, 1.46366161e+04, ...,
+           6.40780294e-01, 6.39284317e-01, 6.37793169e-01]),
+    'P_nonlin': array([1.08114600e+04, 1.38793332e+04, 1.45897920e+04, ...,
+           1.46457445e+01, 1.46115418e+01, 1.45796502e+01]),
+    'k': array([0.00687215, 0.01199   , 0.0170982 , ..., 5.51663   , 5.52166   ,
+           5.52669   ])}
+```
+
+_Example 2_:
+Again, we'll show how the output changes if multiple redshift values are passed to the function `get_plin`:
+```python
+   import e2py
+   import numpy as np
+
+   MyCosmo = {'om_b': 0.0219961, 'om_m': 0.1431991, 'n_s': 0.96, 'h': 0.67, 'w_0': -1.0, 'sigma_8': 0.83}
+   zvec = np.linspace(0.0,5.0,5)
+
+   e2py.get_pnonlin(MyCosmo,zvec)
+```
+The output is:
+```python
+   {'B': {'z0': array([ 0.99947578,  0.99705664,  0.99455529, ..., 29.980257  ,
+            29.98188102, 29.98566645]),
+     'z1': array([ 0.9999065 ,  0.99915842,  0.99842694, ..., 18.17388075,
+            18.17112057, 18.17527751]),
+     'z2': array([ 0.99998278,  0.99968334,  0.99933467, ..., 10.50938516,
+            10.5208513 , 10.52581194]),
+     'z3': array([0.9999999 , 0.99988819, 0.99963588, ..., 5.27193775, 5.2788227 ,
+            5.28529626]),
+     'z4': array([0.99999642, 0.99999246, 0.99975585, ..., 2.88413457, 2.88578951,
+            2.8879599 ])},
+    'P_lin': {'z0': array([1.83423598e+04, 2.35822883e+04, 2.48255618e+04, ...,
+            1.08690082e+00, 1.08436409e+00, 1.08183552e+00]),
+     'z1': array([5.44710892e+03, 7.00291590e+03, 7.37211709e+03, ...,
+            3.22771277e-01, 3.22017861e-01, 3.21266874e-01]),
+     'z2': array([2.35798326e+03, 3.03156862e+03, 3.19139872e+03, ...,
+            1.39740090e-01, 1.39414032e-01, 1.39089020e-01]),
+     'z3': array([1.29443630e+03, 1.66424948e+03, 1.75200280e+03, ...,
+            7.67190550e-02, 7.65401000e-02, 7.63617184e-02]),
+     'z4': array([8.14578373e+02, 1.04731950e+03, 1.10255481e+03, ...,
+            4.82807564e-02, 4.81681378e-02, 4.80558800e-02])},
+    'P_nonlin': {'z0': array([18332.74443775, 23512.87712884, 24690.39381023, ...,
+               32.58556583,    32.51127505,    32.43955915]),
+     'z1': array([5.44659961e+03, 6.99702237e+03, 7.36052028e+03, ...,
+             5.86600669e+00, 5.85142539e+00, 5.83911459e+00]),
+     'z2': array([2.35794265e+03, 3.03060864e+03, 3.18927539e+03, ...,
+             1.46858243e+00, 1.46675429e+00, 1.46402487e+00]),
+     'z3': array([1.29443617e+03, 1.66406340e+03, 1.75136487e+03, ...,
+             4.04458082e-01, 4.04041617e-01, 4.03594304e-01]),
+  '   z4': array([8.14575458e+02, 1.04731161e+03, 1.10228563e+03, ...,
+            1.39248198e-01, 1.39003107e-01, 1.38783454e-01])},
+     'k': array([0.00687215, 0.01199   , 0.0170982 , ..., 5.51663   , 5.52166   ,
+            5.52669   ])}
+
+  
+```
+The result is now again a nested python dictionary. While the value for the key 'k' is always a single np.ndarray, the value for the key 'P_lin' is now a dictionary itself with keys `z0`,`z1`,`z2`, etc. where `z0` refers to the first, 'z1' to the second redshift etc. in the array `zvec`.
 
 
 ### Auxiliary scripts and files

@@ -187,24 +187,24 @@ This module contains the following set of functions:
 _Example_: 
 
 ```python
-   import e2py
-   MyCosmo = {'om_b': 0.0219961, 'om_m': 0.1431991, 'n_s': 0.96, 'h': 0.67, 'w_0': -1.0, 'sigma_8': 0.83}
-   e2py.check_param_range(MyCosmo)
+   In [1]: import e2py
+   In [2]: MyCosmo = {'om_b': 0.0219961, 'om_m': 0.1431991, 'n_s': 0.96, 'h': 0.67, 'w_0': -1.0, 'sigma_8': 0.83}
+   In [3]: e2py.check_param_range(MyCosmo)
 ```
 
 This does not produce any output, as all parameters are inside the bounds. On the other hand
 
 ```python
-   MyCosmo2 = {'om_b': 0.0, 'om_m': 0.1431991, 'n_s': 0.96, 'h': 0.67, 'w_0': -1.0, 'sigma_8': 0.83}
-   e2py.check_param_range(MyCosmo2)
+   In [4]: MyCosmo2 = {'om_b': 0.0, 'om_m': 0.1431991, 'n_s': 0.96, 'h': 0.67, 'w_0': -1.0, 'sigma_8': 0.83}
+   In [5]: e2py.check_param_range(MyCosmo2)
 ```
 
 leads to the output
 
 ```python
-   ValueError: Parameter range violation in cosmology 0: 
-   om_b is set to 0.000000, but should be in the interval      
-   [0.0217, 0.0233].
+   Out[5]: ValueError: Parameter range violation in cosmology 0: 
+           om_b is set to 0.000000, but should be in the interval      
+           [0.0217, 0.0233].
 ```
 ----
 
@@ -231,31 +231,30 @@ Assume there is a parameter file called `TestParFile.csv` with the following con
 Notice that the separator is given by a varying number of whitespaces. So, we read in this file as follows
 
 ```python
-   import e2py
-   e2py.read_parfile(`TestParFile.csv`, sep='\s+')
+   In [1]: import e2py
+   In [2]: e2py.read_parfile(`TestParFile.csv`, sep='\s+')
 ```
 where as a separator we pass a regular expression matching any number of white spaces (at least one). The result is given by:
 
 ```python
-   [{'h': 0.67000000000000004,
-     'n_s': 0.95999999999999996,
-     'om_b': 0.021996099999999998,
-     'om_m': 0.1431991,
-     'sigma_8': 0.82999999999999996,
-     'w_0': -1.0},
-    {'h': 0.71999999999999997,
-     'n_s': 0.95599999999999996,
-     'om_b': 0.023119999999999998,
-     'om_m': 0.15010000000000001,
-     'sigma_8': 0.81000000000000005,
-     'w_0': -0.89000000000000001},
-    {'h': 0.70999999999999996,
-     'n_s': 0.96799999999999997,
-     'om_b': 0.021730000000000003,
-     'om_m': 0.1399,
-     'sigma_8': 0.80000000000000004,
-     'w_0': -0.94999999999999996}]
-
+   Out[2]: [{'h': 0.67000000000000004,
+             'n_s': 0.95999999999999996,
+             'om_b': 0.021996099999999998,
+             'om_m': 0.1431991,
+             'sigma_8': 0.82999999999999996,
+             'w_0': -1.0},
+            {'h': 0.71999999999999997,
+             'n_s': 0.95599999999999996,
+             'om_b': 0.023119999999999998,
+             'om_m': 0.15010000000000001,
+             'sigma_8': 0.81000000000000005,
+             'w_0': -0.89000000000000001},
+            {'h': 0.70999999999999996,
+             'n_s': 0.96799999999999997,
+             'om_b': 0.021730000000000003,
+             'om_m': 0.1399,
+             'sigma_8': 0.80000000000000004,
+             'w_0': -0.94999999999999996}]  
 ```
 ----
 
@@ -273,18 +272,18 @@ _Example_:
 Define a cosmology, pass it to `emu_to_class` and obtain a class-formatted dictionary with cosmological parameters:
 
 ```python
-   import e2py
-   MyCosmo = {'om_b': 0.0219961, 'om_m': 0.1431991, 'n_s': 0.96, 'h': 0.67, 'w_0': -1.0, 'sigma_8': 0.83}
-   e2py.emu_to_class(MyCosmo)
+   In [1]: import e2py
+   In [2]: MyCosmo = {'om_b': 0.0219961, 'om_m': 0.1431991, 'n_s': 0.96, 'h': 0.67, 'w_0': -1.0, 'sigma_8': 0.83}
+   In [3]: e2py.emu_to_class(MyCosmo)
 ```
 This is the resulting output:
 ```python
-   {'A_s': 2.1139801637017173e-09,
-    'h': 0.67,
-    'n_s': 0.96,
-    'omega_b': 0.0219961,
-    'omega_cdm': 0.12120299999999999,
-    'w0_fld': -1.0}
+   Out[3]: {'A_s': 2.1139801637017173e-09,
+            'h': 0.67,
+            'n_s': 0.96,
+            'omega_b': 0.0219961,
+            'omega_cdm': 0.12120299999999999,
+            'w0_fld': -1.0}
 ```
 ----
 
@@ -302,18 +301,18 @@ _Example_:
 Define a cosmology in CLASS-format, pass it to the function `class_to_emu` and obtain a EuclidEmulator-formatted python dictionary with cosmological parameters:
 
 ```python
-   import e2py
-   MyCosmoClass={'A_s': 2.1e-09, 'h': 0.72, 'n_s': 0.96, 'omega_b': 0.02222, 'omega_cdm': 0.1212, 'w0_fld': -1.0}
-   e2py.class_to_emu(MyCosmoClass) 
+   In [1]: import e2py
+   In [2]: MyCosmoClass={'A_s': 2.1e-09, 'h': 0.72, 'n_s': 0.96, 'omega_b': 0.02222, 'omega_cdm': 0.1212, 'w0_fld': -1.0}
+   In [3]: e2py.class_to_emu(MyCosmoClass) 
 ```
 The output the looks like:
 ```python
-   {'h': 0.72,
-    'n_s': 0.96,
-    'om_b': 0.02222,
-    'om_m': 0.14342,
-    'sigma_8': 0.827250971441976,
-    'w_0': -1.0}
+   Out[3]: {'h': 0.72,
+            'n_s': 0.96,
+            'om_b': 0.02222,
+            'om_m': 0.14342,
+            'sigma_8': 0.827250971441976,
+            'w_0': -1.0}
 ```
 #### `ee_observables.py`
 This module contains the following set of functions:

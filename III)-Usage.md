@@ -155,7 +155,7 @@ Known differences are:
 1.  CAMB and CLASS use om_cdm (the cold dark matter density &#969;<sub>cdm</sub>) instead of om_m (the total matter density
     _&omega;_<sub>m</sub>). Make sure that the following relation is satisfied: 
 
-    <div align="center"><i>&omega;</i><sub>b</sub> + <i>&omega;</i><sub>cdm</sub> = <i>omega;</i>&<sub>m</sub> </div>
+    <div align="center"><i>&omega;</i><sub>b</sub> + <i>&omega;</i><sub>cdm</sub> = <i>&omega;</i><sub>m</sub> </div>
 
     If you want to compute the non-linear power spectrum using a EuclidEmulated-boost for a real data set (like e.g. 
     Planck2015), you may find that the reported values doe not obey the above relation. This is most likely due to the fact

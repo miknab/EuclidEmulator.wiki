@@ -566,10 +566,9 @@ Inside this subdirectory you find a file `ClassPatch.README.txt` that gives some
 ## examples
 In the subdirectory `examples` one can find the following files:
 
-* `AVG_EuclidReference.wRad.00100.pk`
-* `ExamplePlot.pdf`
-* `example.sh`
-* `PythonExamplePlot.pdf`
-* `TestParFile.csv`
-* `test_pconv.py`
-* `test.py`
+* `AVG_EuclidReference.wRad.00100.pk`: This file contains the fully non-linear power spectrum of the Euclid Reference cosmology at redshift z=0 produced in a N-body simulation run with pkdgrav3.
+* `ExamplePlot.pdf`: This plot corresponds to the blue curve in Figure 9 in Knabenhans et al., 2018.
+* `example.sh`: This is a bash script that showcases how to work with the EuclidEmulator CLI. It computes the boost factor for a few redshifts and stores the result into a data file named "EXAMPLE_EucRefBoost.dat"
+* `PythonExamplePlot.pdf`: This plot is the result of the python test script `test.py`.
+* `TestParFile.csv`: This file is an example parameter file. It is written in a way that can be easily understood by both humans and the EuclidEmulator function (in contrast to a pure comma-separated file that would be hard to read for humans). 
+* `test.py`: This is a full script showing how to work with EuclidEmulator. The result of this script is a data file stored in a directory `DataOutput` (which is created automatically if it does not already exist) and the plot `PythonExamplePlot.pdf`.

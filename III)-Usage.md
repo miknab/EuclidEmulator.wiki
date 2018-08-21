@@ -40,7 +40,7 @@ Notice that this should work irrespective of your current working directory. In 
 
 will lead to the following output:
 
-```bash
+```
    Signature:   e2py.get_boost(emu_pars_dict, redshifts)
    Docstring:
    Signature:   get_boost(emu_pars_dict, redshifts)

@@ -188,14 +188,15 @@ _Example_:
 
 ```python
    MyCosmo = {'om_b': 0.0219961, 'om_m': 0.1431991, 'n_s': 0.96, 'h': 0.67, 'w_0': -1.0, 'sigma_8': 0.83}
-   check_param_range(MyCosmo)
+   e2py.check_param_range(MyCosmo)
 ```
 
 This does not produce any output, as all parameters are inside the bounds. On the other hand
 
 ```python
+   import e2py
    MyCosmo2 = {'om_b': 0.0, 'om_m': 0.1431991, 'n_s': 0.96, 'h': 0.67, 'w_0': -1.0, 'sigma_8': 0.83}
-   check_param_range(MyCosmo2)
+   e2py.check_param_range(MyCosmo2)
 ```
 
 leads to the output
@@ -230,14 +231,12 @@ Assume there is a parameter file called `TestParFile.csv` with the following con
 Notice that the separator is given by a varying number of whitespaces. So, we read in this file as follows
 
 ```python
-   In [1]: Cosmologies = read_parfile(`TestParFile.csv`, sep='\s+')
+   import e2py
+   e2py.read_parfile(`TestParFile.csv`, sep='\s+')
 ```
-
 where as a separator we pass a regular expression matching any number of white spaces (at least one). The result is given by:
 
 ```python
-   In [2]: Cosmologies
-   Out[2]: 
    [{'h': 0.67000000000000004,
      'n_s': 0.95999999999999996,
      'om_b': 0.021996099999999998,
@@ -264,18 +263,21 @@ where as a separator we pass a regular expression matching any number of white s
 | ------------------ | ------- |
 | Signature | emu_to_class(emu_pars_dict) |
 | Description | This function converts the set of parameters accepted by EuclidEmulator into a set of parameters accepted by CLASS and CAMB |
-| Input | `emu_pars_dict` is a python dictionary with six cosmological parameters. The expected keys are:<br/> 'om_b' (lowercase baryon density parameter),<br/> 'om_m' (lowercase total matter density parameter),<br/> 'n_s' (spectral index),<br/> 'h' (Hubble parameter),<br/> 'w_0' (dark energy equation of state parameter),<br/> 'sigma_8' (overdensity fluctuation variance). |
+| Input | `emu_pars_dict` is a python dictionary with six cosmological parameters. The expected keys are:<br/> 'om_b' (lowercase baryon density parameter),<br/> 'om_m' (lowercase total matter density parameter),<br/> 'n_s' (spectral index),<br/> 'h' (dimensionless Hubble parameter),<br/> 'w_0' (dark energy equation of state parameter),<br/> 'sigma_8' (overdensity fluctuation variance). |
 | Input type | type(emu_pars_dict)=dict  |
-| Output | a python dictionary with cosmological parameters expected by class. The keys are:<br/> 'omega_b' (lowercase baryon density parameter),<br/> 'omega_cdm' (lowercase cold dark matter density parameter),<br/> 'n_s' (spectral index),<br/> 'h' (Hubble parameter),<br/> 'w0_fld' (dark energy equation of state parameter),<br/> 'A_s' (spectral amplitude). |
+| Output | a python dictionary with cosmological parameters expected by class. The keys are:<br/> 'omega_b' (lowercase baryon density parameter),<br/> 'omega_cdm' (lowercase cold dark matter density parameter),<br/> 'n_s' (spectral index),<br/> 'h' (dimensionless Hubble parameter),<br/> 'w0_fld' (dark energy equation of state parameter),<br/> 'A_s' (spectral amplitude). |
 | Output type | type(output)=dict  |
 
 _Example_:
 Define a cosmology, pass it to `emu_to_class` and obtain a class-formatted dictionary with cosmological parameters:
 
 ```python
-   In [1]: MyCosmo = {'om_b': 0.0219961, 'om_m': 0.1431991, 'n_s': 0.96, 'h': 0.67, 'w_0': -1.0, 'sigma_8': 0.83}
-   In [2]: emu_to_class(MyCosmo)
-   Out[2]: 
+   import e2py
+   MyCosmo = {'om_b': 0.0219961, 'om_m': 0.1431991, 'n_s': 0.96, 'h': 0.67, 'w_0': -1.0, 'sigma_8': 0.83}
+   e2py.emu_to_class(MyCosmo)
+```
+This is the resulting output:
+```python
    {'A_s': 2.1139801637017173e-09,
     'h': 0.67,
     'n_s': 0.96,
@@ -289,18 +291,21 @@ Define a cosmology, pass it to `emu_to_class` and obtain a class-formatted dicti
 | ------------------ |-------  |
 | Signature | class_to_emu(class_pars_dict) |
 | Description | This function converts the set of parameters accepted by CLASS and CAMB into a set of parameters accepted by EuclidEmulator |
-| Input | `class_pars_dict` is a python dictionary with six cosmological parameters. The expected keys are:<br/> 'omega_b' (lowercase baryon density parameter),<br/> 'omega_cdm' (lowercase cold dark matter density parameter),<br/> 'n_s' (spectral index),<br/> 'h' (Hubble parameter),<br/> 'w0_fld' (dark energy equation of state parameter),<br/> 'A_s' (spectral amplitude).|
+| Input | `class_pars_dict` is a python dictionary with six cosmological parameters. The expected keys are:<br/> 'omega_b' (lowercase baryon density parameter),<br/> 'omega_cdm' (lowercase cold dark matter density parameter),<br/> 'n_s' (spectral index),<br/> 'h' (dimensionless Hubble parameter),<br/> 'w0_fld' (dark energy equation of state parameter),<br/> 'A_s' (spectral amplitude).|
 | Input type | type(class_pars_dict)=dict |
-| Output | a python dictionary with key corresponding to cosmological parameters expected by class. The keys are:<br/> 'om_b' (lowercase baryon density parameter),<br/> 'om_m' (lowercase total matter density parameter),<br/> 'n_s' (spectral index),<br/> 'h' (Hubble parameter),<br/> 'w_0' (dark energy equation of state parameter),<br/> 'sigma_8' (overdensity fluctuation variance). |
+| Output | a python dictionary with key corresponding to cosmological parameters expected by class. The keys are:<br/> 'om_b' (lowercase baryon density parameter),<br/> 'om_m' (lowercase total matter density parameter),<br/> 'n_s' (spectral index),<br/> 'h' (dimensionless Hubble parameter),<br/> 'w_0' (dark energy equation of state parameter),<br/> 'sigma_8' (overdensity fluctuation variance). |
 | Output type | type(output)=dict |
 
 _Example_:
 Define a cosmology in CLASS-format, pass it to the function `class_to_emu` and obtain a EuclidEmulator-formatted python dictionary with cosmological parameters:
 
 ```python
-   In [1]: MyCosmoClass={'A_s': 2.1e-09, 'h': 0.72, 'n_s': 0.96, 'omega_b': 0.02222, 'omega_cdm': 0.1212, 'w0_fld': -1.0}
-   In [2]: class_to_emu(MyCosmoClass)
-   Out[2]: 
+   import e2py
+   MyCosmoClass={'A_s': 2.1e-09, 'h': 0.72, 'n_s': 0.96, 'omega_b': 0.02222, 'omega_cdm': 0.1212, 'w0_fld': -1.0}
+   e2py.class_to_emu(MyCosmoClass) 
+```
+The output the looks like:
+```python
    {'h': 0.72,
     'n_s': 0.96,
     'om_b': 0.02222,
@@ -316,6 +321,31 @@ This module contains the following set of functions:
 * `get_pnonlin`: combines linear power spectra and boost factor into a non-linear power spectrum
 * `sgaldist`: computes a source galaxy distribution (used for weak lensing studies)
 
+----
+| **`get_boost`** | <i></i> |
+| ------------------ |-------  |
+| Signature | get_boost(emu_pars_dict, redshifts) |
+| Description | This function computes (emulates) the boost factors for the given cosmology at all passed redshift values|
+| Input | `emu_pars_dict` contains the cosmology and `redshifts` the redshifts at which the boost shall be computed. They keys expected in `emu_pars_dict` are:<br/> 'om_b' (lowercase baryon density parameter),<br/> 'om_m' (lowercase total matter density parameter),<br/> 'n_s' (spectral index),<br/> 'h' (dimensionless Hubble parameter),<br/> 'w_0' (dark energy equation of state parameter),<br/> 'sigma_8' (overdensity fluctuation variance)|
+| Input type | type(emu_pars_dict)=dict<br/> type(redshifts)=int, float, list or numpy.ndarray |
+| Output | a python dictionary with keys 'k' and 'B' corresponding to the _k_ values at which the boost is computed and the corresponding boost values. |
+| Output type | type(output)=dict |
+
+_Example 1_:
+Let's first have a look how the boost factor for a given cosmology is computed at one single redshift:
+```python
+   import e2py
+   MyCosmo = {'om_b': 0.0219961, 'om_m': 0.1431991, 'n_s': 0.96, 'h': 0.67, 'w_0': -1.0, 'sigma_8': 0.83}
+   e2py.get_boost(MyCosmo,0.5)
+```
+The output is:
+```python
+   # Computed 1 of 1 boost factors.
+   {'B': array([ 0.9997385 ,  0.99826641,  0.99680089, ..., 22.8561094 ,
+           22.85609302, 22.85952702]),
+    'k': array([0.00687215, 0.01199   , 0.0170982 , ..., 5.51663   , 5.52166   ,
+           5.52669   ])}
+```
 ### Auxiliary scripts and files
 In addition, the following files are in the EuclidEmulator repository:
 

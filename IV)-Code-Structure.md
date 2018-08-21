@@ -337,50 +337,50 @@ _Example 1_:
 
 Let's first have a look how the boost factor for a given cosmology is computed at one single redshift:
 ```python
-   import e2py
-   MyCosmo = {'om_b': 0.0219961, 'om_m': 0.1431991, 'n_s': 0.96, 'h': 0.67, 'w_0': -1.0, 'sigma_8': 0.83}
-   e2py.get_boost(MyCosmo,0.5)
+   In [1]: import e2py
+   In [2]: MyCosmo = {'om_b': 0.0219961, 'om_m': 0.1431991, 'n_s': 0.96, 'h': 0.67, 'w_0': -1.0, 'sigma_8': 0.83}
+   In [3]: e2py.get_boost(MyCosmo,0.5)
 ```
 The output is:
 ```python
-   # Computed 1 of 1 boost factors.
-   {'B': array([ 0.9997385 ,  0.99826641,  0.99680089, ..., 22.8561094 ,
-           22.85609302, 22.85952702]),
-    'k': array([0.00687215, 0.01199   , 0.0170982 , ..., 5.51663   , 5.52166   ,
-           5.52669   ])}
+   Out[3]: # Computed 1 of 1 boost factors.
+           {'B': array([ 0.9997385 ,  0.99826641,  0.99680089, ..., 22.8561094 ,
+                   22.85609302, 22.85952702]),
+            'k': array([0.00687215, 0.01199   , 0.0170982 , ..., 5.51663   , 5.52166   ,
+                    5.52669   ])}
 ```
 
 _Example 2_:
 
 Now we'll show how the boost factor for a given cosmology is computed at several different redshifts with only one call of `get_boost`:
 ```python
-   import e2py
-   import numpy as np
+   In [1]: import e2py
+   In [2]: import numpy as np
 
-   MyCosmo = {'om_b': 0.0219961, 'om_m': 0.1431991, 'n_s': 0.96, 'h': 0.67, 'w_0': -1.0, 'sigma_8': 0.83}
-   zvec = np.linspace(0.0,5.0,5)
+   In [3]: MyCosmo = {'om_b': 0.0219961, 'om_m': 0.1431991, 'n_s': 0.96, 'h': 0.67, 'w_0': -1.0, 'sigma_8': 0.83}
+   In [4]: zvec = np.linspace(0.0,5.0,5)
 
-   e2py.get_boost(MyCosmo,zvec)
+   In [5]: e2py.get_boost(MyCosmo,zvec)
 ```
 The output is:
 ```python
-   # Computed 1 of 5 boost factors.
-   # Computed 2 of 5 boost factors.
-   # Computed 3 of 5 boost factors.
-   # Computed 4 of 5 boost factors.
-   # Computed 5 of 5 boost factors.
-   {'B': {'z0': array([ 0.99947578,  0.99705664,  0.99455529, ..., 29.980257  ,
-            29.98188102, 29.98566645]),
-     'z1': array([ 0.9999065 ,  0.99915842,  0.99842694, ..., 18.17388075,
-            18.17112057, 18.17527751]),
-     'z2': array([ 0.99998278,  0.99968334,  0.99933467, ..., 10.50938516,
-            10.5208513 , 10.52581194]),
-     'z3': array([0.9999999 , 0.99988819, 0.99963588, ..., 5.27193775, 5.2788227 ,
-            5.28529626]),
-     'z4': array([0.99999642, 0.99999246, 0.99975585, ..., 2.88413457, 2.88578951,
-            2.8879599 ])},
-     'k': array([0.00687215, 0.01199   , 0.0170982 , ..., 5.51663   , 5.52166   ,
-            5.52669   ])}
+   Out[5]: # Computed 1 of 5 boost factors.
+           # Computed 2 of 5 boost factors.
+           # Computed 3 of 5 boost factors.
+           # Computed 4 of 5 boost factors.
+           # Computed 5 of 5 boost factors.
+           {'B': {'z0': array([ 0.99947578,  0.99705664,  0.99455529, ..., 29.980257  ,
+                    29.98188102, 29.98566645]),
+             'z1': array([ 0.9999065 ,  0.99915842,  0.99842694, ..., 18.17388075,
+                    18.17112057, 18.17527751]),
+             'z2': array([ 0.99998278,  0.99968334,  0.99933467, ..., 10.50938516,
+                    10.5208513 , 10.52581194]),
+             'z3': array([0.9999999 , 0.99988819, 0.99963588, ..., 5.27193775, 5.2788227 ,
+                     5.28529626]),
+             'z4': array([0.99999642, 0.99999246, 0.99975585, ..., 2.88413457, 2.88578951,
+                     2.8879599 ])},
+            'k': array([0.00687215, 0.01199   , 0.0170982 , ..., 5.51663   , 5.52166   ,
+                     5.52669   ])}
 ```
 The result is now a nested python dictionary. While the value for the key 'k' is always a single np.ndarray, the value for the key 'B' is now a dictionary itself with keys `z0`,`z1`,`z2`, etc. where `z0` refers to the first, 'z1' to the second redshift etc. in the array `zvec`.
 
@@ -398,19 +398,19 @@ _Example 1_:
 
 Let's first have a look how the linear power spectrum for a given cosmology is computed at one single redshift:
 ```python
-   import e2py
-   import numpy as np
+   In [1]: import e2py
+   In [2]: import numpy as np
 
-   MyCosmo = {'om_b': 0.0219961, 'om_m': 0.1431991, 'n_s': 0.96, 'h': 0.67, 'w_0': -1.0, 'sigma_8': 0.83}
-   kvec = np.logspace(-2,1,2000)
-   e2py.get_plin(MyCosmo,kvec,0.5)
+   In [3]: MyCosmo = {'om_b': 0.0219961, 'om_m': 0.1431991, 'n_s': 0.96, 'h': 0.67, 'w_0': -1.0, 'sigma_8': 0.83}
+   In [4]: kvec = np.logspace(-2,1,2000)
+   In [5]: e2py.get_plin(MyCosmo,kvec,0.5)
 ```
 The output looks like:
 ```python
-   {'P_lin': array([1.30502632e+04, 1.30684970e+04, 1.30866665e+04, ...,
-           1.39711652e-01, 1.38453422e-01, 1.37206384e-01]),
-    'k': array([ 0.01      ,  0.01003462,  0.01006935, ...,  9.93112617,
-            9.96550358, 10.        ])}
+   Out[5]: {'P_lin': array([1.30502632e+04, 1.30684970e+04, 1.30866665e+04, ...,
+                   1.39711652e-01, 1.38453422e-01, 1.37206384e-01]),
+            'k': array([ 0.01      ,  0.01003462,  0.01006935, ...,  9.93112617,
+                   9.96550358, 10.        ])}
 ```
 
 _Example 2_:

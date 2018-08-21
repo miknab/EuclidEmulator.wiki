@@ -174,7 +174,7 @@ This module contains the following set of functions:
 * `class_to_emu`: converts Class-formatted parameters into EuclidEmulator-formatted parameters
 
 ------
-| **check_param_range** | <i></i> |
+| **`check_param_range`** | <i></i> |
 | ------------- | ---------------------------------------- |
 | Signature | check_param_range(par_dict, csm_index=0) |
 | Input | par_dict is a dictionary containing cosmological parameters as expected by EuclidEmulator |
@@ -202,9 +202,9 @@ leads to the output
    om_b is set to 0.000000, but should be in the interval      
    [0.0217, 0.0233].
 ```
-======
+----
 
-| read_parfile | <i></i> |
+| **`read_parfile`** | <i></i> |
 | ------------- | ---------------------------------------- |
 | Signature | read_parfile(filename, sep=',') |
 | Input | `filename` is a parameter file, `sep` is the separator |
@@ -225,14 +225,14 @@ Assume there is a parameter file called `TestParFile.csv` with the following con
 Notice that the separator is given by a varying number of whitespaces. So, we read in this file as follows
 
 ```python
-   Cosmologies = read_parfile(`TestParFile.csv`, sep='\s+')
+   In [1]: Cosmologies = read_parfile(`TestParFile.csv`, sep='\s+')
 ```
 
 where as a separator we pass a regular expression matching any number of white spaces (at least one). The result is given by:
 
 ```python
-Cosmologies
-Out[10]: 
+   In [2]: Cosmologies
+   Out[2]: 
    [{'h': 0.67000000000000004,
      'n_s': 0.95999999999999996,
      'om_b': 0.021996099999999998,
@@ -254,8 +254,43 @@ Out[10]:
 
 ```
 
-**`emu_to_class` and `class_to_emu`:**
+| **`emu_to_class`** | <i></i> |
+| ------------------ | ------- |
+| Signature | emu_to_class(emu_pars_dict) |
+| Input | `emu_pars_dict` is a python dictionary with six cosmological parameters. The expected keys are: 'om_b' (lowercase baryon density parameter), 'om_m' (lowercase total matter density parameter), 'n_s' (spectral index), 'h' (Hubble parameter), 'w_0' (dark energy equation of state parameter), 'sigma_8' (overdensity fluctuation variance). |
+| Description | This function converts the set of parameters accepted by EuclidEmulator into a set of parameters accepted by CLASS and CAMB |
+| Output | a python dictionary with cosmological parameters expected by class. The keys are: 'omega_b' (lowercase baryon density parameter), 'omega_cdm' (lowercase cold dark matter density parameter), 'n_s' (spectral index), 'h' (Hubble parameter), 'w0_fld' (dark energy equation of state parameter), 'A_s' (spectral amplitude). |
 
+_Example_:
+Define a cosmology, pass it to `emu_to_class` and obtain a class-formatted dictionary with cosmological parameters:
+
+```python
+   In [1]: MyCosmo = {'om_b': 0.0219961, 'om_m': 0.1431991, 'n_s': 0.96, 'h': 0.67, 'w_0': -1.0, 'sigma_8': 0.83}
+   In [2]: emu_to_class(MyCosmo)
+   Out[2]: 
+   {'A_s': 2.1139801637017173e-09,
+    'h': 0.67,
+    'n_s': 0.96,
+    'omega_b': 0.0219961,
+    'omega_cdm': 0.12120299999999999,
+    'w0_fld': -1.0}
+```
+
+| **`class_to_emu`** | <i></i> |
+| ------------------ |-------  |
+| Signature | class_to_emu(class_pars_dict) |
+| Input | `class_pars_dict` is a python dictionary with six cosmological parameters. The expected keys are: 'omega_b' (lowercase baryon density parameter), 'omega_cdm' (lowercase cold dark matter density parameter), 'n_s' (spectral index), 'h' (Hubble parameter), 'w0_fld' (dark energy equation of state parameter), 'A_s' (spectral amplitude).|
+| Description | This function converts the set of parameters accepted by CLASS and CAMB into a set of parameters accepted by EuclidEmulator |
+| Effect | a python dictionary with cosmological parameters expected by class. The keys are: 'om_b' (lowercase baryon density parameter), 'om_m' (lowercase total matter density parameter), 'n_s' (spectral index), 'h' (Hubble parameter), 'w_0' (dark energy equation of state parameter), 'sigma_8' (overdensity fluctuation variance).|
+
+_Example_:
+Define a cosmology in CLASS-format, pass it to the function `class_to_emu` and obtain a EuclidEmulator-formatted python dictionary with cosmological parameters:
+
+```python
+   In [1]: MyCosmoClass={'A_s': 2.1e-09, 'h': 0.72, 'n_s': 0.96, 'omega_b': 0.02222, 'omega_cdm': 0.1212, 'w0_fld': -1.0}
+   In [2]: class_to_emu(MyCosmoClass)
+   Out[2]:
+```
 #### `ee_observables.py`
 This module contains the following set of functions:
 

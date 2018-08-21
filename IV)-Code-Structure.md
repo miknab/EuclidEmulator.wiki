@@ -253,6 +253,7 @@ where as a separator we pass a regular expression matching any number of white s
      'w_0': -0.94999999999999996}]
 
 ```
+----
 
 | **`emu_to_class`** | <i></i> |
 | ------------------ | ------- |
@@ -275,6 +276,7 @@ Define a cosmology, pass it to `emu_to_class` and obtain a class-formatted dicti
     'omega_cdm': 0.12120299999999999,
     'w0_fld': -1.0}
 ```
+----
 
 | **`class_to_emu`** | <i></i> |
 | ------------------ |-------  |

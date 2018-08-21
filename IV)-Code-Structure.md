@@ -325,7 +325,7 @@ This module contains the following set of functions:
 | **`get_boost`** | <i></i> |
 | ------------------ |-------  |
 | Signature | get_boost(emu_pars_dict, redshifts) |
-| Description | This function computes (emulates) the boost factors for the given cosmology at all passed redshift values|
+| Description | This function computes (emulates) the boost factors for the given cosmology at all passed redshift values. This function runs independently of CLASS. |
 | Input | `emu_pars_dict` contains the cosmology and `redshifts` the redshifts at which the boost shall be computed. They keys expected in `emu_pars_dict` are:<br/> 'om_b' (lowercase baryon density parameter),<br/> 'om_m' (lowercase total matter density parameter),<br/> 'n_s' (spectral index),<br/> 'h' (dimensionless Hubble parameter),<br/> 'w_0' (dark energy equation of state parameter),<br/> 'sigma_8' (overdensity fluctuation variance)|
 | Input type | type(emu_pars_dict)=dict<br/> type(redshifts)=int, float, list or numpy.ndarray |
 | Output | a python dictionary with keys 'B' and 'k' corresponding to the boost factor values and the _k_ values at which the boost is computed. |
@@ -361,25 +361,83 @@ Now we'll show how the boost factor for a given cosmology is computed at several
 The output is:
 ```python
    # Computed 1 of 5 boost factors.
-# Computed 2 of 5 boost factors.
-# Computed 3 of 5 boost factors.
-# Computed 4 of 5 boost factors.
-# Computed 5 of 5 boost factors.
-Out[7]: 
-{'B': {'z0': array([ 0.99947578,  0.99705664,  0.99455529, ..., 29.980257  ,
-         29.98188102, 29.98566645]),
-  'z1': array([ 0.9999065 ,  0.99915842,  0.99842694, ..., 18.17388075,
-         18.17112057, 18.17527751]),
-  'z2': array([ 0.99998278,  0.99968334,  0.99933467, ..., 10.50938516,
-         10.5208513 , 10.52581194]),
-  'z3': array([0.9999999 , 0.99988819, 0.99963588, ..., 5.27193775, 5.2788227 ,
-         5.28529626]),
-  'z4': array([0.99999642, 0.99999246, 0.99975585, ..., 2.88413457, 2.88578951,
-         2.8879599 ])},
- 'k': array([0.00687215, 0.01199   , 0.0170982 , ..., 5.51663   , 5.52166   ,
-        5.52669   ])}
+   # Computed 2 of 5 boost factors.
+   # Computed 3 of 5 boost factors.
+   # Computed 4 of 5 boost factors.
+   # Computed 5 of 5 boost factors.
+   {'B': {'z0': array([ 0.99947578,  0.99705664,  0.99455529, ..., 29.980257  ,
+            29.98188102, 29.98566645]),
+     'z1': array([ 0.9999065 ,  0.99915842,  0.99842694, ..., 18.17388075,
+            18.17112057, 18.17527751]),
+     'z2': array([ 0.99998278,  0.99968334,  0.99933467, ..., 10.50938516,
+            10.5208513 , 10.52581194]),
+     'z3': array([0.9999999 , 0.99988819, 0.99963588, ..., 5.27193775, 5.2788227 ,
+            5.28529626]),
+     'z4': array([0.99999642, 0.99999246, 0.99975585, ..., 2.88413457, 2.88578951,
+            2.8879599 ])},
+     'k': array([0.00687215, 0.01199   , 0.0170982 , ..., 5.51663   , 5.52166   ,
+            5.52669   ])}
 ```
-The result is now a nested python dictionary. While the value for the key 'k' is always a single np.ndarray, the value for the key 'B' is now a dictionary itself with keys 'z1','z2','z3', etc. where 'z1' refers to the first, 'z2' to the second redshift etc. in the array `zvec`.
+The result is now a nested python dictionary. While the value for the key 'k' is always a single np.ndarray, the value for the key 'B' is now a dictionary itself with keys `z0`,`z1`,`z2`, etc. where 'z0' refers to the first, 'z1' to the second redshift etc. in the array `zvec`.
+
+----
+| **`get_plin`** | <i></i> |
+| ------------------ |-------  |
+| Signature | get_plin(emu_pars_dict, kvec, redshifts) |
+| Description | This function passes the input parameters on to classee (or if not available to classy) and tells it to compute the linear power spectrum for the given cosmology, at the given _k_ modes and redshifts.<br/> ***IMPORTANT:*** This function relies on an installation of classee (or at least classy). If none of these CLASS python wrappers is installed, this function does not work. If you only have the official classy installed, there are many cases were this function will fail (e.g. if `kvec` contains more than 31 elements). Classee is the wrapper of a patched version of CLASS that allows for instance also for longer `kvec`.|
+| Input | `emu_pars_dict` contains the cosmology and `redshifts` the redshifts at which the boost shall be computed. They keys expected in `emu_pars_dict` are:<br/> 'om_b' (lowercase baryon density parameter),<br/> 'om_m' (lowercase total matter density parameter),<br/> 'n_s' (spectral index),<br/> 'h' (dimensionless Hubble parameter),<br/> 'w_0' (dark energy equation of state parameter),<br/> 'sigma_8' (overdensity fluctuation variance)<br/><br/> `kvec` contains the _k_ values and `redshifts` the redshifts at which the linear power spectrum shall be computed. |
+| Input type | type(emu_pars_dict)=dict<br/> type(kvec)=int, float, list or numpy.ndarray<br/> type(redshifts)=int, float, list or numpy.ndarray |
+| Output | a python dictionary with keys 'k' and 'P_lin' corresponding to the _k_ values at which the linear power spectrum (stored in 'P_lin') is computed. |
+| Output type | type(output)=dict |
+
+_Example 1_:
+Let's first have a look how the linear power spectrum for a given cosmology is computed at one single redshift:
+```python
+   import e2py
+   import numpy as np
+
+   MyCosmo = {'om_b': 0.0219961, 'om_m': 0.1431991, 'n_s': 0.96, 'h': 0.67, 'w_0': -1.0, 'sigma_8': 0.83}
+   kvec = np.logspace(-2,1,2000)
+   e2py.get_plin(MyCosmo,kvec,0.5)
+```
+The output looks like:
+```python
+   {'P_lin': array([1.30502632e+04, 1.30684970e+04, 1.30866665e+04, ...,
+           1.39711652e-01, 1.38453422e-01, 1.37206384e-01]),
+    'k': array([ 0.01      ,  0.01003462,  0.01006935, ...,  9.93112617,
+            9.96550358, 10.        ])}
+```
+
+_Example 2_:
+Again, we'll show how the output changes if multiple redshift values are passed to the function `get_plin`:
+```python
+   import e2py
+   import numpy as np
+
+   MyCosmo = {'om_b': 0.0219961, 'om_m': 0.1431991, 'n_s': 0.96, 'h': 0.67, 'w_0': -1.0, 'sigma_8': 0.83}
+   kvec = np.logspace(-2,1,2000)
+   zvec = np.linspace(0.0,5.0,5)
+
+   e2py.get_plin(MyCosmo,zvec)
+```
+The output is:
+```python
+   {'P_lin': {'z0': array([2.21346334e+04, 2.21655713e+04, 2.21963998e+04, ...,
+            2.36966378e-01, 2.34832272e-01, 2.32717149e-01]),
+     'z1': array([6.57324292e+03, 6.58242638e+03, 6.59157715e+03, ...,
+            7.03717800e-02, 6.97380242e-02, 6.91099052e-02]),
+     'z2': array([2.84560139e+03, 2.84957535e+03, 2.85353506e+03, ...,
+            3.04657578e-02, 3.01913970e-02, 2.99194763e-02]),
+     'z3': array([1.56214899e+03, 1.56433189e+03, 1.56650696e+03, ...,
+            1.67256033e-02, 1.65749837e-02, 1.64257038e-02]),
+     'z4': array([9.83045149e+02, 9.84418708e+02, 9.85787346e+02, ...,
+            1.05259034e-02, 1.04311160e-02, 1.03371715e-02])},
+     'k': array([ 0.01      ,  0.01003462,  0.01006935, ...,  9.93112617,
+            9.96550358, 10.        ])}
+  
+```
+The result is now again a nested python dictionary. While the value for the key 'k' is always a single np.ndarray, the value for the key 'P_lin' is now a dictionary itself with keys `z0`,`z1`,`z2`, etc. where 'z0' refers to the first, 'z1' to the second redshift etc. in the array `zvec`.
+
 
 ### Auxiliary scripts and files
 In addition, the following files are in the EuclidEmulator repository:

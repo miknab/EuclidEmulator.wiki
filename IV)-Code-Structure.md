@@ -523,11 +523,38 @@ The result is now again a nested python dictionary. While the value for the key 
 | **`sgaldist`** | <i></i> |
 | ------------- | ---------------------------------------- |
 | Signature | sgaldist(alpha=2.0, beta=1.5, z_mean=0.9) |
-| Description | This function takes three (optional) keyword arguments (or any subset thereof) and returns a source galaxy distribution according to the standard distribution function given by<br/><br/> _n_(_z_; alpha, beta, z_mean)=(_z_/_z_<sub>0</sub>)<sup>alpha</sup> exp[-(_z_/_z_<sub>0</sub>)<sup>beta</sup>]<br/><br/>where _z_<sub>0</sub>=z_mean/1.412. Notice that the default values of alpha, beta and z_mean are as listed in 'Signature'.|
+| Description | This function takes three (optional) keyword arguments (or any subset thereof) and returns a source galaxy distribution according to the standard distribution function given by<br/><br/> _n_(_z_; alpha, beta, z_mean) = (_z_/_z_<sub>0</sub>)<sup>alpha</sup> exp[-(_z_/_z_<sub>0</sub>)<sup>beta</sup>]<br/><br/>where _z_<sub>0</sub> = z_mean/1.412. Notice that the default values of alpha, beta and z_mean are as listed in 'Signature'.|
 | Input | the input parameters are the parameters of the distribution function _n_(_z_) mentioned above.|
 | Input types | type(alpha)=float,<br/>type(beta)=float,<br/>type(z_mean)=float|
 | Output | This function returns an object that is similar to a function object in the sense that it takes arguments. To be precise, the returned object takes a numpy.ndarray of redshifts as arguments and computes the corresponding source galaxy distribution in redshift based on the passed parameters.  |
 | Output types | type(output)=e2py._internal._ee_aux.Function (EuclidEmulator internal type) |
+
+_Example_
+This example shows how one obtains a full source galaxy distribution data set for three non-default parameters:
+
+```python
+   import e2py
+   import numpy as np
+ 
+   n_func = e2py.sgaldist(alpha=2.1, beta=1.45, z_mean=0.95)
+```
+Printing `n_func` just tells us that it is an object of a specific type stored at a certain address:
+```python
+   n_func
+   <e2py._internal._ee_aux.Function at 0x7f18a3f3fb10>
+```
+In order to get actual numbers (that we could plot, for instance), we have to evaluate that returned function at a set of redshift values:
+```python
+   zvec = np.linspace(0.0,5.0,2000)
+   nvec = n_func(zvec)
+```
+The return value `nvec` is now a numpy.array:
+```python
+   nvec
+   array([0.00000000e+00, 1.59586335e-05, 6.83806371e-05, ...,
+       1.53668354e-06, 1.51799344e-06, 1.49952539e-06])
+```
+   
 
 ### Auxiliary scripts and files
 In addition, the following files are in the EuclidEmulator repository:

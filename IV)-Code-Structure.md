@@ -212,9 +212,9 @@ leads to the output
 | Signature | read_parfile(filename, sep=',') |
 | Description | This function reads in parameter files containing cosmological parameters. By default, this function assumes that the cosmological parameters in the parameter file are comma-separated. This behaviour can be modified by explicitly giving a separator. |
 | Input | `filename` is a parameter file, `sep` is the separator between the ''cells'' in the parameter file |
-| Input types | type(filename)=str, type(sep)=str |
+| Input types | type(filename)=str,<br/> type(sep)=str |
 | Output | A python dictionary or a list of python dictionaries with the keys being given by the first line in the parameter file and values corresponding to the numbers in the parameter file. |
-| Output types | type(output)=dict (if parameter file contains only one line of parameter values), type(output)=list (if parameter file contains several lines of parameter values) |
+| Output types | type(output)=dict (if parameter file contains only one line of parameter values),<br/> type(output)=list (if parameter file contains several lines of parameter values) |
 
 _Example_:
 
@@ -264,9 +264,9 @@ where as a separator we pass a regular expression matching any number of white s
 | ------------------ | ------- |
 | Signature | emu_to_class(emu_pars_dict) |
 | Description | This function converts the set of parameters accepted by EuclidEmulator into a set of parameters accepted by CLASS and CAMB |
-| Input | `emu_pars_dict` is a python dictionary with six cosmological parameters. The expected keys are: 'om_b' (lowercase baryon density parameter), 'om_m' (lowercase total matter density parameter), 'n_s' (spectral index), 'h' (Hubble parameter), 'w_0' (dark energy equation of state parameter), 'sigma_8' (overdensity fluctuation variance). |
+| Input | `emu_pars_dict` is a python dictionary with six cosmological parameters. The expected keys are:<br/> 'om_b' (lowercase baryon density parameter),<br/> 'om_m' (lowercase total matter density parameter),<br/> 'n_s' (spectral index),<br/> 'h' (Hubble parameter),<br/> 'w_0' (dark energy equation of state parameter),<br/> 'sigma_8' (overdensity fluctuation variance). |
 | Input type | type(emu_pars_dict)=dict  |
-| Output | a python dictionary with cosmological parameters expected by class. The keys are: 'omega_b' (lowercase baryon density parameter), 'omega_cdm' (lowercase cold dark matter density parameter), 'n_s' (spectral index), 'h' (Hubble parameter), 'w0_fld' (dark energy equation of state parameter), 'A_s' (spectral amplitude). |
+| Output | a python dictionary with cosmological parameters expected by class. The keys are:<br/> 'omega_b' (lowercase baryon density parameter),<br/> 'omega_cdm' (lowercase cold dark matter density parameter),<br/> 'n_s' (spectral index),<br/> 'h' (Hubble parameter),<br/> 'w0_fld' (dark energy equation of state parameter),<br/> 'A_s' (spectral amplitude). |
 | Output type | type(output)=dict  |
 
 _Example_:
@@ -289,9 +289,9 @@ Define a cosmology, pass it to `emu_to_class` and obtain a class-formatted dicti
 | ------------------ |-------  |
 | Signature | class_to_emu(class_pars_dict) |
 | Description | This function converts the set of parameters accepted by CLASS and CAMB into a set of parameters accepted by EuclidEmulator |
-| Input | `class_pars_dict` is a python dictionary with six cosmological parameters. The expected keys are: 'omega_b' (lowercase baryon density parameter), 'omega_cdm' (lowercase cold dark matter density parameter), 'n_s' (spectral index), 'h' (Hubble parameter), 'w0_fld' (dark energy equation of state parameter), 'A_s' (spectral amplitude).|
+| Input | `class_pars_dict` is a python dictionary with six cosmological parameters. The expected keys are:<br/> 'omega_b' (lowercase baryon density parameter),<br/> 'omega_cdm' (lowercase cold dark matter density parameter),<br/> 'n_s' (spectral index),<br/> 'h' (Hubble parameter),<br/> 'w0_fld' (dark energy equation of state parameter),<br/> 'A_s' (spectral amplitude).|
 | Input type | type(class_pars_dict)=dict |
-| Output | a python dictionary with key corresponding to cosmological parameters expected by class. The keys are: 'om_b' (lowercase baryon density parameter), 'om_m' (lowercase total matter density parameter), 'n_s' (spectral index), 'h' (Hubble parameter), 'w_0' (dark energy equation of state parameter), 'sigma_8' (overdensity fluctuation variance). |
+| Output | a python dictionary with key corresponding to cosmological parameters expected by class. The keys are:<br/> 'om_b' (lowercase baryon density parameter),<br/> 'om_m' (lowercase total matter density parameter),<br/> 'n_s' (spectral index),<br/> 'h' (Hubble parameter),<br/> 'w_0' (dark energy equation of state parameter),<br/> 'sigma_8' (overdensity fluctuation variance). |
 | Output type | type(output)=dict |
 
 _Example_:

@@ -177,8 +177,11 @@ This module contains the following set of functions:
 | **`check_param_range`** | <i></i> |
 | ------------- | ---------------------------------------- |
 | Signature | check_param_range(par_dict, csm_index=0) |
-| Input | par_dict is a dictionary containing cosmological parameters as expected by EuclidEmulator |
 | Description | This function checks if all parameters in the dictionary 'par_dict' passed to this function obey the limits set by the emulator.|
+| Input | par_dict is a dictionary containing cosmological parameters as expected by EuclidEmulator |
+| Input types | type(par_dict)=dict, type(csm_index)=int |
+| Output | None |
+| Output types | None |
 | Effect | If all parameter ranges are obeyed, this function has no effect. Otherwise, a `ValueError` is risen. |
 
 _Example_: 
@@ -207,9 +210,11 @@ leads to the output
 | **`read_parfile`** | <i></i> |
 | ------------- | ---------------------------------------- |
 | Signature | read_parfile(filename, sep=',') |
-| Input | `filename` is a parameter file, `sep` is the separator |
 | Description | This function reads in parameter files containing cosmological parameters. By default, this function assumes that the cosmological parameters in the parameter file are comma-separated. This behaviour can be modified by explicitly giving a separator. |
-| Effect | This function returns a python dictionary or a list of python dictionaries, respectively. Each dictionary corresponds to a line in the parameter file. |
+| Input | `filename` is a parameter file, `sep` is the separator between the ''cells'' in the parameter file |
+| Input types | type(filename)=str, type(sep)=str |
+| Output | A python dictionary or a list of python dictionaries with the keys being given by the first line in the parameter file and values corresponding to the numbers in the parameter file. |
+| Output types | type(output)=dict (if parameter file contains only one line of parameter values), type(output)=list (if parameter file contains several lines of parameter values) |
 
 _Example_:
 
@@ -258,9 +263,11 @@ where as a separator we pass a regular expression matching any number of white s
 | **`emu_to_class`** | <i></i> |
 | ------------------ | ------- |
 | Signature | emu_to_class(emu_pars_dict) |
-| Input | `emu_pars_dict` is a python dictionary with six cosmological parameters. The expected keys are: 'om_b' (lowercase baryon density parameter), 'om_m' (lowercase total matter density parameter), 'n_s' (spectral index), 'h' (Hubble parameter), 'w_0' (dark energy equation of state parameter), 'sigma_8' (overdensity fluctuation variance). |
 | Description | This function converts the set of parameters accepted by EuclidEmulator into a set of parameters accepted by CLASS and CAMB |
+| Input | `emu_pars_dict` is a python dictionary with six cosmological parameters. The expected keys are: 'om_b' (lowercase baryon density parameter), 'om_m' (lowercase total matter density parameter), 'n_s' (spectral index), 'h' (Hubble parameter), 'w_0' (dark energy equation of state parameter), 'sigma_8' (overdensity fluctuation variance). |
+| Input type | type(emu_pars_dict)=dict  |
 | Output | a python dictionary with cosmological parameters expected by class. The keys are: 'omega_b' (lowercase baryon density parameter), 'omega_cdm' (lowercase cold dark matter density parameter), 'n_s' (spectral index), 'h' (Hubble parameter), 'w0_fld' (dark energy equation of state parameter), 'A_s' (spectral amplitude). |
+| Output type | type(output)=dict  |
 
 _Example_:
 Define a cosmology, pass it to `emu_to_class` and obtain a class-formatted dictionary with cosmological parameters:
@@ -281,9 +288,11 @@ Define a cosmology, pass it to `emu_to_class` and obtain a class-formatted dicti
 | **`class_to_emu`** | <i></i> |
 | ------------------ |-------  |
 | Signature | class_to_emu(class_pars_dict) |
-| Input | `class_pars_dict` is a python dictionary with six cosmological parameters. The expected keys are: 'omega_b' (lowercase baryon density parameter), 'omega_cdm' (lowercase cold dark matter density parameter), 'n_s' (spectral index), 'h' (Hubble parameter), 'w0_fld' (dark energy equation of state parameter), 'A_s' (spectral amplitude).|
 | Description | This function converts the set of parameters accepted by CLASS and CAMB into a set of parameters accepted by EuclidEmulator |
-| Effect | a python dictionary with cosmological parameters expected by class. The keys are: 'om_b' (lowercase baryon density parameter), 'om_m' (lowercase total matter density parameter), 'n_s' (spectral index), 'h' (Hubble parameter), 'w_0' (dark energy equation of state parameter), 'sigma_8' (overdensity fluctuation variance).|
+| Input | `class_pars_dict` is a python dictionary with six cosmological parameters. The expected keys are: 'omega_b' (lowercase baryon density parameter), 'omega_cdm' (lowercase cold dark matter density parameter), 'n_s' (spectral index), 'h' (Hubble parameter), 'w0_fld' (dark energy equation of state parameter), 'A_s' (spectral amplitude).|
+| Input type | type(class_pars_dict)=dict |
+| Output | a python dictionary with key corresponding to cosmological parameters expected by class. The keys are: 'om_b' (lowercase baryon density parameter), 'om_m' (lowercase total matter density parameter), 'n_s' (spectral index), 'h' (Hubble parameter), 'w_0' (dark energy equation of state parameter), 'sigma_8' (overdensity fluctuation variance). |
+| Output type | type(output)=dict |
 
 _Example_:
 Define a cosmology in CLASS-format, pass it to the function `class_to_emu` and obtain a EuclidEmulator-formatted python dictionary with cosmological parameters:

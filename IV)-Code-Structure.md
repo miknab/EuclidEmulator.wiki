@@ -516,8 +516,18 @@ The output is:
 
   
 ```
-The result is now again a nested python dictionary. While the value for the key `k` is always a single np.ndarray, the value for the keys `B`, `P_lin` and `P_nonlin` are now a dictionary themselves with keys `z0`,`z1`,`z2`, etc. where `z0` refers to the first, 'z1' to the second redshift etc. in the array `zvec`.
+The result is now again a nested python dictionary. While the value for the key `k` is always a single np.ndarray, the value for the keys `B`, `P_lin` and `P_nonlin` are now a dictionary themselves with keys `z0`,`z1`,`z2`, etc. where `z0` refers to the first, `z1` to the second redshift etc. in the array `zvec`.
 
+---
+
+| **`sgaldist`** | <i></i> |
+| ------------- | ---------------------------------------- |
+| Signature | sgaldist(alpha=2.0, beta=1.5, z_mean=0.9) |
+| Description | This function takes three (optional) keyword arguments (or any subset thereof) and returns a source galaxy distribution according to the standard distribution function . |
+| Input | `filename` is a parameter file, `sep` is the separator between the ''cells'' in the parameter file |
+| Input types | type(filename)=str,<br/> type(sep)=str |
+| Output | A python dictionary or a list of python dictionaries with the keys being given by the first line in the parameter file and values corresponding to the numbers in the parameter file. |
+| Output types | type(output)=dict (if parameter file contains only one line of parameter values),<br/> type(output)=list (if parameter file contains several lines of parameter values) |
 
 ### Auxiliary scripts and files
 In addition, the following files are in the EuclidEmulator repository:

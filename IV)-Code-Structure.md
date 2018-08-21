@@ -263,9 +263,9 @@ where as a separator we pass a regular expression matching any number of white s
 | ------------------ | ------- |
 | Signature | emu_to_class(emu_pars_dict) |
 | Description | This function converts the set of parameters accepted by EuclidEmulator into a set of parameters accepted by CLASS and CAMB |
-| Input | `emu_pars_dict` is a python dictionary with six cosmological parameters. The expected keys are:<br/> 'om_b' (lowercase baryon density parameter),<br/> 'om_m' (lowercase total matter density parameter),<br/> 'n_s' (spectral index),<br/> 'h' (dimensionless Hubble parameter),<br/> 'w_0' (dark energy equation of state parameter),<br/> 'sigma_8' (overdensity fluctuation variance). |
+| Input | `emu_pars_dict` is a python dictionary with six cosmological parameters. The expected keys are:<br/> `om_b` (lowercase baryon density parameter),<br/> `om_m` (lowercase total matter density parameter),<br/> `n_s` (spectral index),<br/> `h` (dimensionless Hubble parameter),<br/> `w_0` (dark energy equation of state parameter),<br/> `sigma_8` (overdensity fluctuation variance). |
 | Input type | type(emu_pars_dict)=dict  |
-| Output | a python dictionary with cosmological parameters expected by class. The keys are:<br/> 'omega_b' (lowercase baryon density parameter),<br/> 'omega_cdm' (lowercase cold dark matter density parameter),<br/> 'n_s' (spectral index),<br/> 'h' (dimensionless Hubble parameter),<br/> 'w0_fld' (dark energy equation of state parameter),<br/> 'A_s' (spectral amplitude). |
+| Output | a python dictionary with cosmological parameters expected by class. The keys are:<br/> `omega_b` (lowercase baryon density parameter),<br/> `omega_cdm` (lowercase cold dark matter density parameter),<br/> `n_s` (spectral index),<br/> `h` (dimensionless Hubble parameter),<br/> `w0_fld` (dark energy equation of state parameter),<br/> `A_s` (spectral amplitude). |
 | Output type | type(output)=dict  |
 
 _Example_:
@@ -291,9 +291,9 @@ This is the resulting output:
 | ------------------ |-------  |
 | Signature | class_to_emu(class_pars_dict) |
 | Description | This function converts the set of parameters accepted by CLASS and CAMB into a set of parameters accepted by EuclidEmulator |
-| Input | `class_pars_dict` is a python dictionary with six cosmological parameters. The expected keys are:<br/> 'omega_b' (lowercase baryon density parameter),<br/> 'omega_cdm' (lowercase cold dark matter density parameter),<br/> 'n_s' (spectral index),<br/> 'h' (dimensionless Hubble parameter),<br/> 'w0_fld' (dark energy equation of state parameter),<br/> 'A_s' (spectral amplitude).|
+| Input | `class_pars_dict` is a python dictionary with six cosmological parameters. The expected keys are:<br/> `omega_b` (lowercase baryon density parameter),<br/> `omega_cdm` (lowercase cold dark matter density parameter),<br/> `n_s` (spectral index),<br/> `h` (dimensionless Hubble parameter),<br/> `w0_fld` (dark energy equation of state parameter),<br/> `A_s` (spectral amplitude).|
 | Input type | type(class_pars_dict)=dict |
-| Output | a python dictionary with key corresponding to cosmological parameters expected by class. The keys are:<br/> 'om_b' (lowercase baryon density parameter),<br/> 'om_m' (lowercase total matter density parameter),<br/> 'n_s' (spectral index),<br/> 'h' (dimensionless Hubble parameter),<br/> 'w_0' (dark energy equation of state parameter),<br/> 'sigma_8' (overdensity fluctuation variance). |
+| Output | a python dictionary with key corresponding to cosmological parameters expected by class. The keys are:<br/> `om_b` (lowercase baryon density parameter),<br/> `om_m` (lowercase total matter density parameter),<br/> `n_s` (spectral index),<br/> `h` (dimensionless Hubble parameter),<br/> `w_0` (dark energy equation of state parameter),<br/> `sigma_8` (overdensity fluctuation variance). |
 | Output type | type(output)=dict |
 
 _Example_:
@@ -326,7 +326,7 @@ This module contains the following set of functions:
 | ------------------ |-------  |
 | Signature | get_boost(emu_pars_dict, redshifts) |
 | Description | This function computes (emulates) the boost factors for the given cosmology at all passed redshift values. This function runs independently of CLASS. |
-| Input | `emu_pars_dict` contains the cosmology and `redshifts` the redshifts at which the boost shall be computed. They keys expected in `emu_pars_dict` are:<br/> 'om_b' (lowercase baryon density parameter),<br/> 'om_m' (lowercase total matter density parameter),<br/> 'n_s' (spectral index),<br/> 'h' (dimensionless Hubble parameter),<br/> 'w_0' (dark energy equation of state parameter),<br/> 'sigma_8' (overdensity fluctuation variance)|
+| Input | `emu_pars_dict` contains the cosmology and `redshifts` the redshifts at which the boost shall be computed. They keys expected in `emu_pars_dict` are:<br/> `om_b` (lowercase baryon density parameter),<br/> `om_m` (lowercase total matter density parameter),<br/> `n_s` (spectral index),<br/> `h` (dimensionless Hubble parameter),<br/> `w_0` (dark energy equation of state parameter),<br/> `sigma_8` (overdensity fluctuation variance)|
 | Input type | type(emu_pars_dict)=dict<br/> type(redshifts)=int, float, list or numpy.ndarray |
 | Output | a python dictionary with keys 'B' and 'k' corresponding to the boost factor values and the _k_ values at which the boost is computed. |
 | Output type | type(output)=dict |
@@ -385,9 +385,9 @@ The result is now a nested python dictionary. While the value for the key 'k' is
 | ------------------ |-------  |
 | Signature | get_plin(emu_pars_dict, kvec, redshifts) |
 | Description | This function passes the input parameters on to classee (or if not available to classy) and tells it to compute the linear power spectrum for the given cosmology, at the given _k_ modes and redshifts.<br/> ***IMPORTANT:*** This function relies on an installation of classee (or at least classy). If none of these CLASS python wrappers is installed, this function does not work. If you only have the official classy installed, there are many cases were this function will fail (e.g. if `kvec` contains more than 31 elements). Classee is the wrapper of a patched version of CLASS that allows for instance also for longer `kvec`.|
-| Input | `emu_pars_dict` contains the cosmology and `redshifts` the redshifts at which the boost shall be computed. They keys expected in `emu_pars_dict` are:<br/> 'om_b' (lowercase baryon density parameter),<br/> 'om_m' (lowercase total matter density parameter),<br/> 'n_s' (spectral index),<br/> 'h' (dimensionless Hubble parameter),<br/> 'w_0' (dark energy equation of state parameter),<br/> 'sigma_8' (overdensity fluctuation variance)<br/><br/> `kvec` contains the _k_ values and `redshifts` the redshifts at which the linear power spectrum shall be computed. |
+| Input | `emu_pars_dict` contains the cosmology and `redshifts` the redshifts at which the boost shall be computed. They keys expected in `emu_pars_dict` are:<br/> `om_b` (lowercase baryon density parameter),<br/> `om_m` (lowercase total matter density parameter),<br/> `n_s` (spectral index),<br/> `h` (dimensionless Hubble parameter),<br/> `w_0` (dark energy equation of state parameter),<br/> `sigma_8` (overdensity fluctuation variance)<br/><br/> `kvec` contains the _k_ values and `redshifts` the redshifts at which the linear power spectrum shall be computed. |
 | Input type | type(emu_pars_dict)=dict<br/> type(kvec)=int, float, list or numpy.ndarray<br/> type(redshifts)=int, float, list or numpy.ndarray |
-| Output | a python dictionary with keys 'k' and 'P_lin' corresponding to the _k_ values at which the linear power spectrum (stored in 'P_lin') is computed. |
+| Output | a python dictionary with keys `k` and `P_lin` corresponding to the _k_ values at which the linear power spectrum (stored in `P_lin`) is computed. |
 | Output type | type(output)=dict |
 
 _Example 1_:
@@ -436,16 +436,16 @@ The output is:
             9.96550358, 10.        ])}
   
 ```
-The result is now again a nested python dictionary. While the value for the key 'k' is always a single np.ndarray, the value for the key 'P_lin' is now a dictionary itself with keys `z0`,`z1`,`z2`, etc. where `z0` refers to the first, 'z1' to the second redshift etc. in the array `zvec`.
+The result is now again a nested python dictionary. While the value for the key `k` is always a single np.ndarray, the value for the key `P_lin` is now a dictionary itself with keys `z0`,`z1`,`z2`, etc. where `z0` refers to the first, `z1` to the second redshift etc. in the array `zvec`.
 
 ----
 | **`get_pnonlin`** | <i></i> |
 | ------------------ |-------  |
 | Signature | get_pnonlin(emu_pars_dict, redshifts) |
 | Description | This function passes the input parameters on to `get_boost` from where a boost factor and the corresponding vector of _k_ values is obtained. The cosmological parameters, the redshifts and now also the _k_ vector are passed to `get_plin` where a linear power spectrum is computed. The resulting linear power spectrum is multiplied with the boost factor resulting in a fully non-linear power spectrum <br/> ***IMPORTANT:*** This function relies on an installation of classee (or at least classy) because it calls `get_plin`. If none of these CLASS python wrappers is installed, this function does not work. If you only have the official classy installed, there are many cases were this function will fail (e.g. if `kvec` contains more than 31 elements). Classee is the wrapper of a patched version of CLASS that allows for instance also for longer `kvec`.|
-| Input | `emu_pars_dict` contains the cosmology and `redshifts` the redshifts at which the boost shall be computed. They keys expected in `emu_pars_dict` are:<br/> 'om_b' (lowercase baryon density parameter),<br/> 'om_m' (lowercase total matter density parameter),<br/> 'n_s' (spectral index),<br/> 'h' (dimensionless Hubble parameter),<br/> 'w_0' (dark energy equation of state parameter),<br/> 'sigma_8' (overdensity fluctuation variance)<br/><br/> `redshifts` the redshifts at which the linear power spectrum shall be computed. |
+| Input | `emu_pars_dict` contains the cosmology and `redshifts` the redshifts at which the boost shall be computed. They keys expected in `emu_pars_dict` are:<br/> `om_b` (lowercase baryon density parameter),<br/> `om_m` (lowercase total matter density parameter),<br/> `n_s` (spectral index),<br/> `h` (dimensionless Hubble parameter),<br/> `w_0` (dark energy equation of state parameter),<br/> `sigma_8` (overdensity fluctuation variance)<br/><br/> `redshifts` contains the redshifts at which the linear power spectrum shall be computed. |
 | Input type | type(emu_pars_dict)=dict<br/> type(redshifts)=int, float, list or numpy.ndarray |
-| Output | a python dictionary with keys 'k', 'B', 'P_lin` and 'P_nonlin' is returned. |
+| Output | a python dictionary with keys `k`, `B`, `P_lin` and `P_nonlin` is returned. |
 | Output type | type(output)=dict |
 
 _Example 1_:
@@ -516,7 +516,7 @@ The output is:
 
   
 ```
-The result is now again a nested python dictionary. While the value for the key 'k' is always a single np.ndarray, the value for the key 'P_lin' is now a dictionary itself with keys `z0`,`z1`,`z2`, etc. where `z0` refers to the first, 'z1' to the second redshift etc. in the array `zvec`.
+The result is now again a nested python dictionary. While the value for the key `k` is always a single np.ndarray, the value for the keys `B`, `P_lin` and `P_nonlin` are now a dictionary themselves with keys `z0`,`z1`,`z2`, etc. where `z0` refers to the first, 'z1' to the second redshift etc. in the array `zvec`.
 
 
 ### Auxiliary scripts and files

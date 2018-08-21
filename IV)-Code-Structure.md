@@ -291,7 +291,13 @@ Define a cosmology in CLASS-format, pass it to the function `class_to_emu` and o
 ```python
    In [1]: MyCosmoClass={'A_s': 2.1e-09, 'h': 0.72, 'n_s': 0.96, 'omega_b': 0.02222, 'omega_cdm': 0.1212, 'w0_fld': -1.0}
    In [2]: class_to_emu(MyCosmoClass)
-   Out[2]:
+   Out[2]: 
+   {'h': 0.72,
+    'n_s': 0.96,
+    'om_b': 0.02222,
+    'om_m': 0.14342,
+    'sigma_8': 0.827250971441976,
+    'w_0': -1.0}
 ```
 #### `ee_observables.py`
 This module contains the following set of functions:

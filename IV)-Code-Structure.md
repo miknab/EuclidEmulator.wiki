@@ -523,11 +523,11 @@ The result is now again a nested python dictionary. While the value for the key 
 | **`sgaldist`** | <i></i> |
 | ------------- | ---------------------------------------- |
 | Signature | sgaldist(alpha=2.0, beta=1.5, z_mean=0.9) |
-| Description | This function takes three (optional) keyword arguments (or any subset thereof) and returns a source galaxy distribution according to the standard distribution function given by<br/><br/> _(z/z<sub>0</sub>)<sup>alpha</sup>_ exp _[-(z/z<sub>0</sub>)<sup>beta</sup>]_. |
-| Input | `filename` is a parameter file, `sep` is the separator between the ''cells'' in the parameter file |
-| Input types | type(filename)=str,<br/> type(sep)=str |
-| Output | A python dictionary or a list of python dictionaries with the keys being given by the first line in the parameter file and values corresponding to the numbers in the parameter file. |
-| Output types | type(output)=dict (if parameter file contains only one line of parameter values),<br/> type(output)=list (if parameter file contains several lines of parameter values) |
+| Description | This function takes three (optional) keyword arguments (or any subset thereof) and returns a source galaxy distribution according to the standard distribution function given by<br/><br/> _n_(_z_; alpha, beta, z_mean)=(_z_/_z_<sub>0</sub>)<sup>alpha</sup> exp[-(_z_/_z_<sub>0</sub>)<sup>beta</sup>]<br/><br/>where _z_<sub>0</sub>=z_mean/1.412. Notice that the default values of alpha, beta and z_mean are as listed in 'Signature'.|
+| Input | the input parameters are the parameters of the distribution function _n_(_z_) mentioned above.|
+| Input types | type(alpha)=float,<br/>type(beta)=float,<br/>type(z_mean)=float|
+| Output | This function returns an object that is similar to a function object in the sense that it takes arguments. To be precise, the returned object takes a numpy.ndarray of redshifts as arguments and computes the corresponding source galaxy distribution in redshift based on the passed parameters.  |
+| Output types | type(output)=e2py._internal._ee_aux.Function (EuclidEmulator internal type) |
 
 ### Auxiliary scripts and files
 In addition, the following files are in the EuclidEmulator repository:

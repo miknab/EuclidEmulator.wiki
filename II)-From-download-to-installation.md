@@ -39,7 +39,7 @@ If you want to install EuclidEmulator on a machine, you must have write permissi
 Awesome, everything should work out-of-the-box. In case it does not, please inform me about it with detailed descriptions of your machine, hardware, operating system etc.
 
 **No, I do not have root access on my machine**<br/>
-We recommend you to create a virtual environment (as this is a standard procedure in this situation). For instructions on how to do this we point you to [this](docs.python-guide.org/dev/virtualenvs) tutorial from ["The Hitchhiker's Guide to Python"](https://docs.python-guide.org). Scroll down to the section "Lower level: virtualenv" and follow the step-by-step instructions. 
+We recommend you to create a virtual environment (as this is a standard procedure in this situation). For instructions on how to do this we point you to [this](https://docs.python-guide.org/dev/virtualenvs) tutorial from ["The Hitchhiker's Guide to Python"](https://docs.python-guide.org). Scroll down to the section "Lower level: virtualenv" and follow the step-by-step instructions. 
 
 Once you have created your virtual environment, enter it and activate it. Now you are all set to continue...
 

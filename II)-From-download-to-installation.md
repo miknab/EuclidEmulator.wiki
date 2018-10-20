@@ -30,7 +30,7 @@ If you intend to build the python2 package, you further need the following set o
 
 **NOTICE:** Both older and newer versions of the listed third party library might also work. If you find a required library that is missing in this list or if you successfully test this piece of software with some older version of a required library, please let me know such that I can update the documentation.
 
-**REMARK ABOUT ClassPatch**: Without the python wrapper of this CLASS patch (we call it "classee"), EuclidEmulator cannot execute the `get_plin` function (for more details see the page of this wiki about [code structure](https://github.com/miknab/EuclidEmulator/wiki/IV)) which computes linear matter power spectra (notice that many functions in EuclidEmulator depend on `get_plin`).
+**REMARK ABOUT Classy**: Without the python wrapper of CLASS (called "classy"), EuclidEmulator cannot execute the `get_plin` function (for more details see the page of this wiki about [code structure](https://github.com/miknab/EuclidEmulator/wiki/IV)) which computes linear matter power spectra (notice that many functions in EuclidEmulator depend on `get_plin`).
 
 ## Environment
 If you want to install EuclidEmulator on a machine, you must have write permission.

@@ -9,7 +9,6 @@ The full EuclidEmulator code (version 1.1) consists of 3 main parts plus some ad
 
 Additional material is given in
 
-* the `ClassPatch` directory that contains a file `ClassPatch.README.txt` giving information about how to install ClassPatch that is needed in order to compute fully non-linear power spectra with the python wrapper _e2py_.
 * the `example` directory containing example scripts for both the CLI and the python wrapper together with plots that show some results produced with EuclidEmulator.
 
 Below we guide the reader through all the components and explain how they work.
@@ -387,7 +386,7 @@ The result is now a nested python dictionary. While the value for the key 'k' is
 | **`get_plin`** | <i></i> |
 | ------------------ |-------  |
 | Signature | get_plin(emu_pars_dict, kvec, redshifts) |
-| Description | This function passes the input parameters on to classee (or if not available to classy) and tells it to compute the linear power spectrum for the given cosmology, at the given _k_ modes and redshifts.<br/> ***IMPORTANT:*** This function relies on an installation of classee (or at least classy). If none of these CLASS python wrappers is installed, this function does not work. If you only have the official classy installed, there are many cases were this function will fail (e.g. if `kvec` contains more than 31 elements). Classee is the wrapper of a patched version of CLASS that allows for instance also for longer `kvec`.|
+| Description | This function passes the input parameters on to classy and tells it to compute the linear power spectrum for the given cosmology, at the given _k_ modes and redshifts.<br/> ***IMPORTANT:*** This function relies on an installation of classy. If this CLASS python wrappers is not installed, this function does not work.|
 | Input | `emu_pars_dict` contains the cosmology and `redshifts` the redshifts at which the boost shall be computed. They keys expected in `emu_pars_dict` are:<br/> `om_b` (lowercase baryon density parameter),<br/> `om_m` (lowercase total matter density parameter),<br/> `n_s` (spectral index),<br/> `h` (dimensionless Hubble parameter),<br/> `w_0` (dark energy equation of state parameter),<br/> `sigma_8` (overdensity fluctuation variance)<br/><br/> `kvec` contains the _k_ values and `redshifts` the redshifts at which the linear power spectrum shall be computed. |
 | Input type | type(emu_pars_dict)=dict<br/> type(kvec)=int, float, list or numpy.ndarray<br/> type(redshifts)=int, float, list or numpy.ndarray |
 | Output | a python dictionary with keys `k` and `P_lin` corresponding to the _k_ values at which the linear power spectrum (stored in `P_lin`) is computed. |
@@ -446,7 +445,7 @@ The result is now again a nested python dictionary. While the value for the key 
 | **`get_pnonlin`** | <i></i> |
 | ------------------ |-------  |
 | Signature | get_pnonlin(emu_pars_dict, redshifts) |
-| Description | This function passes the input parameters on to `get_boost` from where a boost factor and the corresponding vector of _k_ values is obtained. The cosmological parameters, the redshifts and now also the _k_ vector are passed to `get_plin` where a linear power spectrum is computed. The resulting linear power spectrum is multiplied with the boost factor resulting in a fully non-linear power spectrum <br/> ***IMPORTANT:*** This function relies on an installation of classee (or at least classy) because it calls `get_plin`. If none of these CLASS python wrappers is installed, this function does not work. If you only have the official classy installed, there are many cases were this function will fail (e.g. if `kvec` contains more than 31 elements). Classee is the wrapper of a patched version of CLASS that allows for instance also for longer `kvec`.|
+| Description | This function passes the input parameters on to `get_boost` from where a boost factor and the corresponding vector of _k_ values is obtained. The cosmological parameters, the redshifts and now also the _k_ vector are passed to `get_plin` where a linear power spectrum is computed. The resulting linear power spectrum is multiplied with the boost factor resulting in a fully non-linear power spectrum <br/> ***IMPORTANT:*** This function relies on an installation of classy because it calls `get_plin`. If this CLASS python wrappers is not installed, this function does not work.|
 | Input | `emu_pars_dict` contains the cosmology and `redshifts` the redshifts at which the boost shall be computed. They keys expected in `emu_pars_dict` are:<br/> `om_b` (lowercase baryon density parameter),<br/> `om_m` (lowercase total matter density parameter),<br/> `n_s` (spectral index),<br/> `h` (dimensionless Hubble parameter),<br/> `w_0` (dark energy equation of state parameter),<br/> `sigma_8` (overdensity fluctuation variance)<br/><br/> `redshifts` contains the redshifts at which the linear power spectrum shall be computed. |
 | Input type | type(emu_pars_dict)=dict<br/> type(redshifts)=int, float, list or numpy.ndarray |
 | Output | a python dictionary with keys `k`, `B`, `P_lin` and `P_nonlin` is returned. |
@@ -559,9 +558,6 @@ The return value `nvec` is now a numpy.array:
    Out[7]: array([0.00000000e+00, 1.59586335e-05, 6.83806371e-05, ...,
                   1.53668354e-06, 1.51799344e-06, 1.49952539e-06])
 ```
-
-## ClassPatch 
-Inside this subdirectory you find a file `ClassPatch.README.txt` that gives some hints on how to install _classee_, the python wrapper of that version of the CLASS code that is patches such that it can be used by EuclidEmulator. This directory may be used as a download directory for the ClassPatch code (see: https://github.com/miknab/ClassPatch). The thought behind this is that this patch is tailored to be used by EuclidEmulator so it makes sense to keep these two codes at the same place. But of course, this is not mandatory at all and you can download, build and install ClassPatch wherever you want on your system. As long as you follow the installation instruction of the ClassPatch code, it should always work (please report if it does not).
 
 ## examples
 In the subdirectory `examples` one can find the following files:

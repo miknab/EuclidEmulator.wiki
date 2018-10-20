@@ -26,7 +26,7 @@ If you intend to build the python2 package, you further need the following set o
 * Scipy (tested version: 1.0.1)
 * Pandas (tested version: 0.20.3)
 * Contextlib (tested version: 0.5.5)
-* Class (http://class-code.net) version 2.6.3 or higher
+* CLASS (http://class-code.net) version 2.6.3 or higher
 
 **NOTICE:** Both older and newer versions of the listed third party library might also work. If you find a required library that is missing in this list or if you successfully test this piece of software with some older version of a required library, please let me know such that I can update the documentation.
 

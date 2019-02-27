@@ -167,7 +167,4 @@ Known differences are:
     1. To produce the boost factor with EuclidEmulator use _&omega;_<sub>b</sub> and _&omega;_<sub>m</sub> as reported in the data set.
     2. To produce the corresponding linear power spectrum use _&omega;_<sub>b</sub> and set the _&omega;_<sub>cdm</sub> parameter equal to _&omega;_<sub>m</sub>-_&omega;_<sub>b</sub>. Doing so you add the neutrino component to the CDM contribution which is the best that can be done with the current version of EuclidEmulator. Stay tuned as version 2 will allow for neutrinos to be taken into account.
  
-2.  CAMB and CLASS do usually not accept sigma_8 as a parameter for normalization of the power spectrum but rather use A_s. In
-    order to convert these two parameters into each other in the context of using EuclidEmulator, you have to use the same
-    conversion as is used in the EuclidEmulator code. Convert the parameters using the following proportionality:<br/>
-    <div align="center"> <i>A</i><sub>s</sub>/(2.215 * 10<sup>-9</sup>) = (<i>&sigma;</i><sub>8</sub>/0.8496)<sup>2</sup></div>
+2.  CLASS versions 2.6.3 and higher do accept sigma8 as a parameter. EuclidEmulator can hence pass on sigma_8 to classy and there is no need to convert sigma_8 to A_s. However, CAMB only accepts A_s. Thus, when comparing results from EuclidEmulator to results produced by CAMB one must make sure that the values for sigma_8 and A_s match. 

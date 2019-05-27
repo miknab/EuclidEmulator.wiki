@@ -45,11 +45,22 @@ We recommend you to create a virtual environment (as this is a standard procedur
 Once you have created your virtual environment, enter it and activate it. Now you are all set to continue...
 
 #### Option B
+(NOTICE: This approach involves some modifications of the installation scripts, i.e. you should first download the code!)
 In case you do not want to work with virtual environments, you can alternatively download/clone the code (see below for a detailed description) and modify the `CMakeLists.txt` file inside either `wrapper2` and/or `wrapper3`. In this file you should look for the following line:
 
 ```cmake
 set( PYTHON_MODULE_PATH "${PYEXPATH}/../lib/python${PYTHON_VERSION_MAJOR}.${PYTHON_VERSION_MINOR}/site-packages" )
 ```
+This line makes sure that the _e2py_ module files are installed in the `site-packages` directory that actually belongs to the default python executable (which is stored inside `${PYEXPATH}`). Often, this is a system-wide installed version of python (for example on a computing cluster). However, as you don't have root access on your machine (if you do, you're reading the wrong paragraph), it is likely that you are not allowed to install the module files to that `site-packages` directory. In this case you can do the following:
+
+* Choose a directory you do have full access to, we call it `[userdir]`
+* Change the line above to 
+```
+set( PYTHON_MODULE_PATH "[path/to/userdir]" )
+```
+* (Permanently) add `[userdir]` to your python path (e.g. by modifying your `.bashrc` file - and don't forget to ?source` it)
+* Test if everything works by starting a python session and execute `import e2py`.
+
 
 ## Download
 There are multiple ways to download EuclidEmulator
@@ -81,6 +92,8 @@ In both cases, extract the downloaded archive and enter it to continue.
 ## Building and Installing the Code
 ### Installing the python2 package _e2py_
 Once you have downloaded the code (and, if necessary, extracted the archive), enter the directory called `wrapper`. 
+
+*REMARK:* In case you work on a machine on which you do not have root access and you also do not want to work with virtual environments, *NOW* is the time for you to go through the steps explained above under (Option B).
 
 **Step 1: create an out-of-build tree**<br/>
 Inside it, create a directory for an out-of-source build of the code:

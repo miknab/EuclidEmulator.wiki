@@ -43,6 +43,10 @@ We recommend you to create a virtual environment (as this is a standard procedur
 
 Once you have created your virtual environment, enter it and activate it. Now you are all set to continue...
 
+In case you do not want to work with virtual environments, you can alternatively modify the `CMakeLists.txt` file inside either wrapper2 and/or wrapper3. In this file you should look for the following line:
+
+``
+
 ## Download
 There are multiple ways to download EuclidEmulator
 

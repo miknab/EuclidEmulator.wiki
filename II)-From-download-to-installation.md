@@ -53,13 +53,13 @@ set( PYTHON_MODULE_PATH "${PYEXPATH}/../lib/python${PYTHON_VERSION_MAJOR}.${PYTH
 ```
 This line makes sure that the _e2py_ module files are installed in the `site-packages` directory that actually belongs to the default python executable (which is stored inside `${PYEXPATH}`). Often, this is a system-wide installed version of python (for example on a computing cluster). However, as you don't have root access on your machine (if you do, you're reading the wrong paragraph), it is likely that you are not allowed to install the module files to that `site-packages` directory. In this case you can do the following:
 
-* Choose a directory you do have full access to, we call it `[userdir]`
-* Change the line above to 
+1. Choose a directory you do have full access to, we call it `[userdir]`
+2. Change the line above to 
 ```
 set( PYTHON_MODULE_PATH "[path/to/userdir]" )
 ```
-* (Permanently) add `[userdir]` to your python path (e.g. by modifying your `.bashrc` file - and don't forget to ?source` it)
-* Test if everything works by starting a python session and execute `import e2py`.
+3. (Permanently) add `[userdir]` to your python path (e.g. by modifying your `.bashrc` file - and don't forget to source` it).
+4. Test if everything works by starting a python session and execute `import e2py`.
 
 
 ## Download
@@ -93,7 +93,7 @@ In both cases, extract the downloaded archive and enter it to continue.
 ### Installing the python2 package _e2py_
 Once you have downloaded the code (and, if necessary, extracted the archive), enter the directory called `wrapper`. 
 
-*REMARK:* In case you work on a machine on which you do not have root access and you also do not want to work with virtual environments, *NOW* is the time for you to go through the steps explained above under (Option B).
+*REMARK:* In case you work on a machine on which you do not have root access and you also do not want to work with virtual environments, *NOW* is the time for you to go through the steps explained above under [Option B](https://github.com/miknab/EuclidEmulator/wiki/II)-From-download-to-installation#option-b).
 
 **Step 1: create an out-of-build tree**<br/>
 Inside it, create a directory for an out-of-source build of the code:

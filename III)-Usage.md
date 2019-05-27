@@ -25,7 +25,7 @@ Input values outside this range will produce an error. Notice that these paramet
 The units of both `Plin`and `Pnonlin` are given in (Mpc/_h_)<sup>3</sup>, the boost factor `B` is dimensionless and the wave numbers _k_ are given in units of _h_/Mpc.
 
 ## Python wrapper _e2py_
-For the description of how to use the python package _e2py_ we assume that you followed the [installation instruction for EuclidEmulator](https://github.com/miknab/EuclidEmulator/wiki/II)-From-download-to-installation). You can now use _e2py_ and its functionality in a python interpreter or a jupyter notebook.
+For the description of how to use the python package _e2py_ we assume that you followed the [installation instruction for EuclidEmulator](<https://github.com/miknab/EuclidEmulator/wiki/II)-From-download-to-installation>). You can now use _e2py_ and its functionality in a python interpreter or a jupyter notebook.
 
 #### Getting started
 Start by importing the _e2py_ package as usual:

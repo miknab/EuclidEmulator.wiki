@@ -45,7 +45,8 @@ We recommend you to create a virtual environment (as this is a standard procedur
 Once you have created your virtual environment, enter it and activate it. Now you are all set to continue...
 
 #### Option B
-(NOTICE: This approach involves some modifications of the installation scripts, i.e. you should first download the code!)
+(NOTICE: This approach involves some modifications of the installation scripts, i.e. you should first download the code --> go to [Download](<https://github.com/miknab/EuclidEmulator/wiki/II)-From-download-to-installation#Download>)!)
+
 In case you do not want to work with virtual environments, you can alternatively download/clone the code (see below for a detailed description) and modify the `CMakeLists.txt` file inside either `wrapper2` and/or `wrapper3`. In this file you should look for the following line:
 
 ```cmake

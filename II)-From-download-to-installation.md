@@ -93,7 +93,7 @@ In both cases, extract the downloaded archive and enter it to continue.
 ### Installing the python2 package _e2py_
 Once you have downloaded the code (and, if necessary, extracted the archive), enter the directory called `wrapper`. 
 
-*REMARK:* In case you work on a machine on which you do not have root access and you also do not want to work with virtual environments, *NOW* is the time for you to go through the steps explained above under [Option B](https://github.com/miknab/EuclidEmulator/wiki/II)-From-download-to-installation#option-b).
+*REMARK:* In case you work on a machine on which you do not have root access and you also do not want to work with virtual environments, *NOW* is the time for you to go through the steps explained above under [Option B](<https://github.com/miknab/EuclidEmulator/wiki/II)-From-download-to-installation#option-b>).
 
 **Step 1: create an out-of-build tree**<br/>
 Inside it, create a directory for an out-of-source build of the code:

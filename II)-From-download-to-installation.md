@@ -45,7 +45,7 @@ We recommend you to create a virtual environment (as this is a standard procedur
 Once you have created your virtual environment, enter it and activate it. Now you are all set to continue...
 
 #### Option B
-(NOTICE: This approach involves some modifications of the installation scripts, i.e. you should first download the code --> go to [Download](<https://github.com/miknab/EuclidEmulator/wiki/II)-From-download-to-installation#Download>)!)
+(*NOTICE:* This approach involves some modifications of the installation scripts, i.e. you should first download the code --> go to [Download](<https://github.com/miknab/EuclidEmulator/wiki/II)-From-download-to-installation#Download>) and follow the instructions until you get redirected here!)
 
 In case you do not want to work with virtual environments, you can alternatively download/clone the code (see below for a detailed description) and modify the `CMakeLists.txt` file inside either `wrapper2` and/or `wrapper3`. In this file you should look for the following line:
 
@@ -60,7 +60,7 @@ This line makes sure that the _e2py_ module files are installed in the `site-pac
 set( PYTHON_MODULE_PATH "[path/to/userdir]" )
 ```
 3. (Permanently) add `[userdir]` to your python path (e.g. by modifying your `.bashrc` file - and don't forget to source` it).
-4. Test if everything works by starting a python session and execute `import e2py`.
+4. Continue with the build (go back to [Building and Installing the Code](<https://github.com/miknab/EuclidEmulator/wiki/II)-From-download-to-installation#building-and-installing-the-code >) )
 
 
 ## Download
@@ -94,7 +94,7 @@ In both cases, extract the downloaded archive and enter it to continue.
 ### Installing the python2 package _e2py_
 Once you have downloaded the code (and, if necessary, extracted the archive), enter the directory called `wrapper`. 
 
-*REMARK:* In case you work on a machine on which you do not have root access and you also do not want to work with virtual environments, *NOW* is the time for you to go through the steps explained above under [Option B](<https://github.com/miknab/EuclidEmulator/wiki/II)-From-download-to-installation#option-b>).
+*REMARK:* In case you work on a machine on which you do not have root access and you also do not want to work with virtual environments, *NOW* is the time for you to go through the steps explained above under [Option B](<https://github.com/miknab/EuclidEmulator/wiki/II)-From-download-to-installation#option-b>). When you're done, come back here and follow the subsequent steps.
 
 **Step 1: create an out-of-build tree**<br/>
 Inside it, create a directory for an out-of-source build of the code:

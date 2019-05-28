@@ -41,18 +41,22 @@ Notice that this should work irrespective of your current working directory. In 
 will lead to the following output:
 
 ```
-   Signature:   get_boost(emu_pars_dict, redshifts [, kvec])
+   Signature:   get_boost(emu_pars_dict, redshifts [, kvec=None, verbosity=True])
 
    Description: Computes the non-linear boost factor for a cosmology
                 defined in emu_pars_dict (a python dictionary containing
                 the values for the 6 LCDM parameters) at specified
-                redshift stored in a list or numpy.ndarray. Optionally, 
-                a list or numpy.ndarray of k modes can be passed to the
-                function via the keyword argument "kvec".
+                redshift stored in a list or numpy.ndarray.
+                Optionally, a list or numpy.ndarray of k modes can be passed to the
+                function via the keyword argument "kvec". Then, by setting
+                verbose=False, it is
 
    Input types: python dictionary (with the six cosmological parameters)
                 list or numpy.ndarray (with redshift values)
-                :OPTIONAL: list or numpy.ndarray (with k mode values)
+
+                :OPTIONAL:
+                list or numpy.ndarray (with k mode values)
+                boolean (verbosity)
 
    Output type: python dictionary
 

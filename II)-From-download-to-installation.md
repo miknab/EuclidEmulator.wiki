@@ -47,18 +47,10 @@ Once you have created your virtual environment, enter it and activate it. Now yo
 #### Option B
 (*NOTICE:* This approach involves some modifications of the installation scripts, i.e. you should first download the code --> go to [Download](<https://github.com/miknab/EuclidEmulator/wiki/II)-From-download-to-installation#Download>) and follow the instructions until you get redirected here!)
 
-In case you do not want to work with virtual environments, you can alternatively download/clone the code (see below for a detailed description) and modify the `CMakeLists.txt` file inside either `wrapper2` and/or `wrapper3`. In this file you should look for the following line:
-
-```cmake
-set( PYTHON_MODULE_PATH "${PYEXPATH}/../lib/python${PYTHON_VERSION_MAJOR}.${PYTHON_VERSION_MINOR}/site-packages" )
-```
-This line makes sure that the _e2py_ module files are installed in the `site-packages` directory that actually belongs to the default python executable (which is stored inside `${PYEXPATH}`). Often, this is a system-wide installed version of python (for example on a computing cluster). However, as you don't have root access on your machine (if you do, you're reading the wrong paragraph), it is likely that you are not allowed to install the module files to that `site-packages` directory. In this case you can do the following:
+In case you do not want to work with virtual environments, you can alternatively download/clone the code (see below for a detailed description) and modify the `CMakeLists.txt` file inside `wrapper2` and/or `wrapper3`. This is required because by default the _e2py_ module files are installed in the `site-packages` directory that actually belongs to the default python executable (which is stored inside `${PYEXPATH}` variable). Often, this is a system-wide installed version of python (for example on a computing cluster). However, as you don't have root access on your machine (if you do, you're reading the wrong paragraph), it is likely that you are not allowed to install the module files to that `site-packages` directory. In this case you can do the following:
 
 1. Choose a directory you do have full access to, we call it `[userdir]`
-2. Change the line above to 
-```
-set( PYTHON_MODULE_PATH "[path/to/userdir]" )
-```
+2. Follow the instructions in the CMakeList.txt files (notice that for Python3 a few additional modifications are required compared to Python2). READ THE COMMENT LINES IN THE CMakeList.txt FILES CAREFULLY!
 3. (Permanently) add `[userdir]` to your python path (e.g. by modifying your `.bashrc` file - and don't forget to source` it).
 4. Continue with the build (go back to [Building and Installing the Code](<https://github.com/miknab/EuclidEmulator/wiki/II)-From-download-to-installation#building-and-installing-the-code >) )
 
